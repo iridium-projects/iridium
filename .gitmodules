@@ -1,0 +1,48 @@
+[submodule ".github"]
+	path = .github
+	url = git@github.com:iridium-projects/.github.git
+[submodule "core/forgery"]
+	path = core/forgery
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/forgery.git
+[submodule "core/iridium-framework"]
+	path = core/iridium-framework
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-framework.git
+[submodule "core/iridium-gradle"]
+	path = core/iridium-gradle
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-gradle.git
+[submodule "core/iridium-devtools"]
+	path = core/iridium-devtools
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-devtools.git
+[submodule "components/iridium-web-undertow"]
+	path = components/iridium-web-undertow
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-web-undertow.git
+[submodule "components/iridium-json-avaje"]
+	path = components/iridium-json-avaje
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-json-avaje.git
+[submodule "components/iridium-xml-jackson"]
+	path = components/iridium-xml-jackson
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-xml-jackson.git
+[submodule "extensions/iridium-actuator"]
+	path = extensions/iridium-actuator
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-actuator.git
+[submodule "extensions/iridium-openapi"]
+	path = extensions/iridium-openapi
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-openapi.git
+[submodule "templates/iridium-project-template"]
+	path = templates/iridium-project-template
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-project-template.git
+[submodule "templates/iridium-component-template"]
+	path = templates/iridium-component-template
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-component-template.git
+[submodule "templates/iridium-extension-template"]
+	path = templates/iridium-extension-template
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-extension-template.git
+[submodule "demos/iridium-demo-hello"]
+	path = demos/iridium-demo-hello
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-demo-hello.git
+[submodule "demos/iridium-demo-tasks"]
+	path = demos/iridium-demo-tasks
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-demo-tasks.git
+[submodule "docs/iridium-page"]
+	path = docs/iridium-page
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-page.git

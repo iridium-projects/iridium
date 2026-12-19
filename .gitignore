@@ -1,0 +1,7 @@
+.idea/
+.settings/
+.DS_Store
+docs/docs-site/node_modules/
+docs/docs-site/build/
+docs/docs-site/.docusaurus/
+docs/docs-site/.cache-loader/
