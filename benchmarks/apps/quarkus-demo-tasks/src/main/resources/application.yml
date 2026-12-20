@@ -1,0 +1,13 @@
+quarkus:
+  http:
+    host: 0.0.0.0
+    port: 8080
+  banner:
+    enabled: false
+  log:
+    level: INFO
+
+tasks:
+  max-tasks: 100
+  default-priority: MEDIUM
+  seed-sample-data: true

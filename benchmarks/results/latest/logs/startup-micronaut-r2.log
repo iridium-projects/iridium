@@ -1,0 +1,6 @@
+ __  __ _                                  _   
+|  \/  (_) ___ _ __ ___  _ __   __ _ _   _| |_ 
+| |\/| | |/ __| '__/ _ \| '_ \ / _` | | | | __|
+| |  | | | (__| | | (_) | | | | (_| | |_| | |_ 
+|_|  |_|_|\___|_|  \___/|_| |_|\__,_|\__,_|\__|
+04:26:40.994 INFO  [main] i.m.l.PropertiesLoggingLevelsConfigurer - Setting log level 'ERROR' for logger: 'root'

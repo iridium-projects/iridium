@@ -1,0 +1,17 @@
+package cc.asylum.bench.tasks.model;
+
+import cc.asylum.bench.tasks.service.HtmlEscaper;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record CreateTaskRequest(
+    @NotBlank @Size(min = 2, max = 120) String title,
+    @Size(max = 500) String description,
+    @Pattern(regexp = "LOW|MEDIUM|HIGH") String priority) {
+
+  public CreateTaskRequest {
+    title = HtmlEscaper.escape(title);
+    description = HtmlEscaper.escape(description);
+  }
+}
