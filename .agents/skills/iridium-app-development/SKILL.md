@@ -50,7 +50,8 @@ Common tasks:
 ## Application Patterns & Pitfalls
 
 ### Dependency Injection
-- Use `@Component`, `@Bean`, and `@OnShutdown`.
+- Use `@Component` and `@Bean`. Hook startup/shutdown lifecycle via
+  `@Subscribe` on `StartupEvent` / `ShutdownEvent` (`cc.asylum.iridium.event.*`).
 - Every `@Register` type (including `@RestController`, `@WSController`,
   `@Component`) must have **exactly one constructor**.
 - Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,

@@ -62,7 +62,8 @@ contributors in another package (e.g., `cc.asylum.iridium.<module>.processor`).
   - Ordering uses `@ServiceProvider.before` / `after` as one dependency set.
   - Use `before = BeanContributor.class` to claim names before ordinary
     `@Register` beans (e.g., factory/event-bus contributors). Post-component
-    contributors (e.g., `@OnShutdown`) run after.
+    contributors (e.g., wiring listeners/registrations that depend on component
+    beans) run after.
 - **`BeanRegistration`**: Context passed to `contribute(BeanRegistration)`:
   - Prefer `register(...)` / `registerClaimed(...)` (emits lazy
     `pool.register(name, Type.class, () -> factory)` and records `BeanMetadata`
