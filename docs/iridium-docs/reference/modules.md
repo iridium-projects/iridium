@@ -39,7 +39,7 @@ dependency.
 
 | Module | Coordinate | Package(s) | Purpose | Key types | Depends on |
 |---|---|---|---|---|---|
-| iridium-openapi | `cc.asylum:iridium-openapi` | `cc.asylum.iridium.web.openapi` | OpenAPI metadata and route registration | `OpenAPIWebRegistrar`, `OpenAPIService`, `OpenAPIConfig`, `@OpenApi`, `OpenApiProcessor` | iridium-web, swagger-core |
+| iridium-openapi | `cc.asylum:iridium-openapi` | `cc.asylum.iridium.web.openapi` | OpenAPI metadata and route registration | `OpenApiController`, `OpenApiService`, `OpenApiConfig`, `@OpenApi`, `OpenApiProcessor` | iridium-web, swagger-core |
 | iridium-actuator | `cc.asylum:iridium-actuator` | `cc.asylum.iridium.actuator` | Health, info, and JVM metrics endpoints | `ActuatorController`, `HealthIndicator`, `Health`, `HealthService`, `InfoService`, `JvmMetricsService`, `ActuatorConfiguration` | iridium-web, iridium-openapi |
 | iridium-data-jimmer | `cc.asylum:iridium-data-jimmer` | `cc.asylum.iridium.data` | Jimmer-backed repositories and data source | `DataClients`, `DataSettings`, `Repository`, `CrudRepository`, `SpecRepository`, specs, `Dialects` | Jimmer SQL, Jackson databind, HikariCP; Jimmer APT |
 | iridium-hot-reloading | `cc.asylum:iridium-hot-reloading` | `cc.asylum.iridium.reloading` | Java agent that reloads classes and rebuilds routes | `HotReloadingAgent`, `Reloader`, `ClassWatcher` | Iridium core and web |

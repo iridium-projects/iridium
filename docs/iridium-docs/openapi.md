@@ -1,6 +1,6 @@
 # OpenAPI
 
-`iridium-openapi` documents a running application. Controller methods declare documentation with annotations; an annotation processor turns those declarations into an `OpenApiMetadataProvider`; at runtime a `WebRegistrar` projects the live router into an OpenAPI 3 document and serves a Swagger UI. It is an optional extension that depends on swagger-core.
+`iridium-openapi` documents a running application. Controller methods declare documentation with annotations; an annotation processor turns those declarations into an `OpenApiMetadataProvider`; at runtime `OpenApiController` projects the live router into an OpenAPI 3 document and serves a Swagger UI via the Views API. It is an optional extension that depends on swagger-core.
 
 ## Annotations
 
@@ -99,9 +99,9 @@ Only methods carrying `@OpenApi` get documentation metadata. Undocumented routes
 
 `@OpenApi` entries are merged, so a method may be described across several entries if that reads better. Path parameters are derived from `{name}` route segments and merged with documented parameters of the same location and name.
 
-## OpenAPIService
+## OpenApiService
 
-`OpenAPIService` loads every `OpenApiMetadataProvider` on the classpath and indexes operations by HTTP method and normalized path. `buildOpenAPI(OpenAPIConfig, Router)` then walks the router:
+`OpenApiService` loads every `OpenApiMetadataProvider` on the classpath and delegates to `OpenApiDocumentBuilder` and `OpenApiOperationMapper`. `buildOpenApi(OpenApiConfig, Router)` indexes operations by HTTP method and normalized path (deduplicating tags by name) and then walks the router:
 
 - each route becomes one operation;
 - path parameters come from `{name}` segments and are always required;
@@ -114,22 +114,19 @@ The resulting document is an `io.swagger.v3.oas.models.OpenAPI`.
 
 ## Configuration and serving
 
-`OpenAPIConfig` is `@ConfigurationProperties("iridium.openapi")`:
+`OpenApiConfig` is `@ConfigurationProperties("iridium.openapi")`:
 
 | Key | Default |
 |---|---|
-| `iridium.openapi.path` | `/api-docs` |
 | `iridium.openapi.title` | `Iridium API` |
 | `iridium.openapi.version` | `1.0.0` |
 
-`OpenAPIWebRegistrar` is a `WebRegistrar` listed in `META-INF/services/cc.asylum.iridium.web.webserver.WebRegistrar`, so `Router.load()` calls it once beans exist. It registers two GET routes:
+`OpenApiController` is a `@RestController("/api-docs")` wired with `OpenApiConfig`, `Router`, and `OpenApiService`. It exposes two GET endpoints:
 
 | Route | Response |
 |---|---|
-| `GET <path>` | Swagger UI HTML, loading `swagger-ui-dist@5` from unpkg. |
-| `GET <path>/openapi.json` | The OpenAPI document, serialized as pretty JSON and cached. |
-
-If `path` is blank or `/`, the document is served at `/openapi.json` instead of `<path>/openapi.json`. With the defaults the URLs are `GET /api-docs` and `GET /api-docs/openapi.json`.
+| `GET /api-docs` | Swagger UI HTML served through the Views API (`swagger-ui` view), loading `swagger-ui-dist@5` from unpkg. |
+| `GET /api-docs/openapi.json` | The OpenAPI document, serialized as pretty JSON and lazily cached in a thread-safe manner. |
 
 ## Integration with controllers
 
