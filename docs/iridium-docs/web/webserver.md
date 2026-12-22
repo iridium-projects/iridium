@@ -11,16 +11,16 @@ void start(int port, String host);
 void registerRoutes();
 byte[] exchange(String baseUrl, String method, String path, String contentType, byte[] body);
 default void stop();
+static Optional<WebServer> find();
 static WebServer load();
-static void reload();
 ```
 
 - `start(port, host)` binds and starts the server. A `null` host means the implementation default.
 - `registerRoutes()` loads generated routes into the running server.
 - `exchange(...)` performs an outbound HTTP request and returns the response body.
-- `stop()` runs registered shutdown hooks.
-- `load()` returns the single implementation on the classpath.
-- `reload()` rebuilds runtime state and reloads routes.
+- `stop()` stops the server and releases its listening resources (default no-op).
+- `find()` returns the `WebServer` bean from `BeanPool` or the first `ServiceLoader` implementation if present.
+- `load()` delegates to `find()` and throws if no implementation is on the classpath.
 
 `WebRegistrar` (`@Internal`) is the companion SPI for route population:
 
@@ -41,45 +41,28 @@ static final WebServer SERVER = ServiceLoader.load(WebServer.class).findFirst()
 
 If no provider is on the classpath, `load()` throws `IllegalStateException("No WebServer implementation on classpath")`. Discovery is driven by `META-INF/services/cc.asylum.iridium.web.webserver.WebServer`; the Undertow component registers `cc.asylum.iridium.web.undertow.UndertowWebServer`.
 
-## Default stop and reload
+## Lifecycle integration and reload
 
-The default `stop()` runs every `ShutdownHook` bean sorted by `priority()`:
+`WebServerLifecycle` (`@Internal`, `@ServiceProvider` for `ApplicationLifecycle`) owns web server startup, shutdown, and route reload:
 
-```java
-BeanPool.instance().all(ShutdownHook.class).stream()
-    .sorted(Comparator.comparingInt(ShutdownHook::priority))
-    .forEach(ShutdownHook::run);
-```
+- `start()`: calls `WebServer.find()`. If empty, it skips startup cleanly so headless apps can run without a web server. Otherwise it reads `iridium.server.host` (default `0.0.0.0`) and `iridium.server.port` (default `8080`) via `ConfigLookup`, starts the server, and registers routes (stopping the server if route registration fails).
+- `stop()`: stops the running server instance. `ShutdownEvent` publication and `EventBus` draining are handled separately by `EventBusLifecycle` in `iridium-event`.
+- `reload()`: calls `registerRoutes()` on the running (or discovered) server.
+- `keepAlive()`: returns `true` while a server is running.
 
-`reload()` reinitializes the runtime and then reloads routes:
-
-```java
-BeanPool.initialize();
-Validation.reset();
-Validation.initialize();
-load().registerRoutes();
-```
-
-This is the hook used by hot reloading; see [../hot-reloading.md](../hot-reloading.md).
+Hot reloading looks up the active `Iridium` instance in `BeanPool` (or creates one if absent) and calls `reload()`, which reinitializes `BeanPool`, re-registers the `Iridium` instance, and notifies active (or discovered) `ApplicationLifecycle` participants in ascending priority order (`ValidationLifecycle` at `-100`, then `WebServerLifecycle` at `0`); see [../hot-reloading.md](../hot-reloading.md).
 
 ## Startup
 
-`Iridium.run(host, port, args)` is the application entry point:
+`new cc.asylum.iridium.Iridium(args).run()` is the application entry point:
 
 ```java
-public static void run(String host, int port, String[] args);
+new Iridium(args).run();
 ```
 
-It prints the startup banner, prepares configuration through the first `ConfigInitializer`, then:
+It prepares configuration through discovered `ConfigInitializer` providers, prints the startup banner, calls `BeanPool.initialize()`, registers the `Iridium` instance in `BeanPool`, starts discovered `ApplicationLifecycle` participants in ascending priority order, installs a shutdown hook to stop them in reverse order, and blocks while any participant requests `keepAlive()`.
 
-1. `BeanPool.initialize()`;
-2. `WebServer.load()`;
-3. `server.start(port, host)`;
-4. `server.registerRoutes()`;
-5. installs a shutdown thread that calls `server.stop()`;
-6. blocks the calling thread on a latch until interrupted.
-
-The Gradle plugin supplies the `cc.asylum.iridium.Main` launcher, which resolves `iridium.server.host` (default `0.0.0.0`) and `iridium.server.port` (default `8080`).
+The Gradle plugin supplies the `cc.asylum.iridium.Main` launcher, which delegates directly to `new Iridium(args).run()`.
 
 ## Plugging in an implementation
 

@@ -20,7 +20,7 @@ Configuration is a process-wide map of strings. Values come from program argumen
 
 `Config.prepare(args)` stores the command-line arguments. Files are not read until the first read (`has`, `find`, `present`, or a typed reader); after that the resolved sources are cached. A later `prepare` call is a no-op once loading has happened, and there is no reload.
 
-`IridiumConfigInitializer` is the `ConfigInitializer` service. `Iridium.run` loads the first `ConfigInitializer` and calls `prepare(args)`; you do not call it yourself.
+`IridiumConfigInitializer` is the `ConfigInitializer` service. `new Iridium(args).run()` loads discovered `ConfigInitializer` providers and calls `prepare(args)`; you do not call it yourself.
 
 ## Sources and layering
 

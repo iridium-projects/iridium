@@ -52,18 +52,15 @@ contributor runs after components so its owner bean already exists.
 
 ```text
 Main
-  -> ConfigInitializer.prepare(args)
-  -> read iridium.server.host / iridium.server.port
-Iridium.run
-  -> print banner
-  -> BeanPool.initialize()
-       -> ServiceLoader<BeanRegistrar> -> registrar.register(pool)
-  -> WebServer.load()
-  -> server.start(port, host)
-  -> server.registerRoutes()
-       -> ServiceLoader<WebRegistrar> -> router
-  -> shutdown hook "iridium-shutdown"
-  -> await
+  -> new Iridium(args).run()
+       -> ConfigInitializer.prepare(args)
+       -> print banner
+       -> BeanPool.initialize()
+            -> ServiceLoader<BeanRegistrar> -> registrar.register(pool)
+       -> discover ApplicationLifecycle (BeanPool + ServiceLoader, sorted by priority)
+       -> lifecycle.start() (ValidationLifecycle, WebServerLifecycle, EventBusLifecycle, ...)
+       -> shutdown hook "iridium-shutdown" (stops started lifecycles in reverse order)
+       -> await shutdown latch if any lifecycle requests keepAlive()
 ```
 
 ### Beans and the pool
@@ -88,10 +85,10 @@ files. Files load `application.yml`, `application.yaml`, or
 `application.properties`, base first and then each profile. The loader flattens
 YAML into dotted keys (`server.port`) and indexed lists (`features[0]`).
 
-The config module supplies the `ConfigInitializer` service. `Main` and
-`Iridium.run` both call `prepare`; because it is idempotent, only the first call
-does work. Required reads return `Result` with a missing-key or invalid-value
-error.
+The config module supplies the `ConfigInitializer` service. `new Iridium(args).run()`
+discovers and invokes `ConfigInitializer.prepare(args)` before initializing
+beans or starting lifecycles. Required reads return `Result` with a missing-key
+or invalid-value error.
 
 ### Web server discovery
 
@@ -133,12 +130,16 @@ is free.
 
 ### Shutdown
 
-`Iridium.run` registers a JVM shutdown hook named `iridium-shutdown` that calls
-`WebServer.stop()`. `stop()` collects every `ShutdownHook` bean from the pool,
-sorts by `priority()`, and runs them. `@OnShutdown` methods on beans contribute a
-hook; the event bus drains its lanes from its own hook. `WebServer.reload()`
-rebuilds the pool, resets validation, and registers routes again; the hot-reload
-agent calls it when generated registrar or validator classes change.
+`Iridium` (`AutoCloseable`) registers a JVM shutdown hook named
+`iridium-shutdown` that stops all started `ApplicationLifecycle` participants in
+reverse priority order (or can be stopped explicitly via `stop()` / `close()`).
+`EventBusLifecycle` (priority `100`) publishes `ShutdownEvent` synchronously and
+drains the event bus lanes before default-priority services such as
+`WebServerLifecycle` (priority `0`) stop the HTTP server. `iridium.reload()`
+rebuilds the bean pool, re-registers the `Iridium` instance, and calls
+`reload()` on each lifecycle in ascending priority order (`ValidationLifecycle`
+at `-100`, then `WebServerLifecycle` at `0`); the hot-reload agent calls it when
+generated registrar or validator classes change.
 
 ## Module dependency direction
 

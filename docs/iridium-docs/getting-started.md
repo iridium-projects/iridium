@@ -36,10 +36,11 @@ XML unless you declare a replacement.
 ## Entry point
 
 The default `application.mainClass` is `cc.asylum.iridium.Main`. You do not
-write a bootstrap class. `Main` prepares configuration, reads
-`iridium.server.host` and `iridium.server.port`, then calls `Iridium.run`, which
-builds the bean pool, starts the web server, registers routes, and blocks until
-the JVM shuts down.
+write a bootstrap class. `Main` calls `new cc.asylum.iridium.Iridium(args).run()`,
+which prepares configuration, prints the banner, builds the bean pool, starts
+discovered `ApplicationLifecycle` participants (such as `WebServerLifecycle` and
+`EventBusLifecycle`), and blocks until the JVM shuts down while any participant
+requests keep-alive.
 
 Override `mainClass` only if you want a different entry point:
 

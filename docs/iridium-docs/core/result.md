@@ -64,7 +64,7 @@ Not every framework operation uses `Result`. `BeanPool.initialize()` returns `vo
 
 Use `Result` when failure is an expected outcome that the caller can choose to handle: missing configuration, an unknown event type, a full event queue. Use exceptions for programming errors and unrecoverable startup failures.
 
-`Iridium.run` is the boundary. It calls `BeanPool.initialize()`, `server.start(...)`, and `server.registerRoutes()` directly and lets their exceptions propagate. The Gradle launcher `Main` reads `iridium.server.host` and `iridium.server.port` with `unwrap()`, so a bad value there also throws during startup.
+`new Iridium(args).run()` is the boundary. It prepares configuration, calls `BeanPool.initialize()`, and starts discovered `ApplicationLifecycle` participants (such as `WebServerLifecycle`, which reads `iridium.server.host` and `iridium.server.port` via `ConfigLookup`) directly, letting their exceptions propagate after rolling back already-started participants.
 
 Inside the event bus, a handler exception is caught on the worker thread; it does not turn the original `publish` result into an error. See [Events](events.md).
 

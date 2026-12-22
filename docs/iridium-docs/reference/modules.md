@@ -10,9 +10,9 @@ Project `iridium-framework` (`iridium`).
 
 | Module | Coordinate | Package(s) | Purpose | Key types | Depends on |
 |---|---|---|---|---|---|
-| iridium-core | `cc.asylum:iridium-core` | `cc.asylum.iridium.core` | Bottom module: beans, result, shutdown, internal fence | `BeanPool`, `BeanRegistrar`, `@Component`, `@Bean`, `Result`, `Ok`, `Err`, `Unit`, `@OnShutdown`, `ShutdownHook`, `@Internal` | SLF4J API; codegen compile-only |
+| iridium-core | `cc.asylum:iridium-core` | `cc.asylum.iridium.core` | Bottom module: beans, lifecycle SPI, result, internal fence | `BeanPool`, `BeanRegistrar`, `ApplicationLifecycle`, `ConfigLookup`, `@Component`, `@Bean`, `Result`, `Ok`, `Err`, `Unit`, `@Internal` | SLF4J API; codegen compile-only |
 | iridium-codegen | `cc.asylum:iridium-codegen` | `cc.asylum.iridium.codegen` | Annotation-processor support and registrar writing | `Register`, `Service`, `Processor`, `Processing`, `BeanContributor`, `BeanRegistration`, `ArgumentBinder`, `ServiceProcessor`, `Generated` | Forgery Jodist |
-| iridium-web | `cc.asylum:iridium-web` | `cc.asylum.iridium.web` | Launcher, controllers, router, responses, middleware, HTTP clients | `Iridium`, `@RestController`, `@GET` … `@PUSH`, `@PathVariable`, `@RequestParam`, `@RequestBody`, `Response`, `Router`, `WebServer`, `@HttpClient` | core, validation, serialization; codegen compile-only |
+| iridium-web | `cc.asylum:iridium-web` | `cc.asylum.iridium.web` | Controllers, router, responses, middleware, web server SPI & lifecycle, HTTP clients | `@RestController`, `@GET` … `@PUSH`, `@PathVariable`, `@RequestParam`, `@RequestBody`, `Response`, `Router`, `WebServer`, `WebServerLifecycle`, `@HttpClient` | core, validation, serialization; codegen compile-only |
 | iridium-config | `cc.asylum:iridium-config` | `cc.asylum.iridium.config` | Layered configuration and binding | `Config`, `@Value`, `@ConfigurationProperties`, `@Default`, `IridiumConfigInitializer`, `Sources`, `ConfigContributor`, `ValueBinder` | core, validation; SnakeYAML; codegen compile-only |
 | iridium-event | `cc.asylum:iridium-event` | `cc.asylum.iridium.event` | In-process event bus | `EventBus`, `EventDefinition`, `@Event`, `@Subscribe`, `EventHandler`, `EventLane`, `EventWorker` | core, config, JCTools; codegen compile-only |
 | iridium-log | `cc.asylum:iridium-log` | `cc.asylum.iridium.log` | Log4j 2 SLF4J 2.0 binding and config-driven log levels | `LogConfig`, `LogConfigurer`, `LogLevels` | core, config, SLF4J API, Log4j 2, Disruptor; codegen compile-only |
@@ -42,14 +42,14 @@ dependency.
 | iridium-openapi | `cc.asylum:iridium-openapi` | `cc.asylum.iridium.web.openapi` | OpenAPI metadata and route registration | `OpenApiController`, `OpenApiService`, `OpenApiConfig`, `@OpenApi`, `OpenApiProcessor` | iridium-web, swagger-core |
 | iridium-actuator | `cc.asylum:iridium-actuator` | `cc.asylum.iridium.actuator` | Health, info, and JVM metrics endpoints | `ActuatorController`, `HealthIndicator`, `Health`, `HealthService`, `InfoService`, `JvmMetricsService`, `ActuatorConfiguration` | iridium-web, iridium-openapi |
 | iridium-data-jimmer | `cc.asylum:iridium-data-jimmer` | `cc.asylum.iridium.data` | Jimmer-backed repositories and data source | `DataClients`, `DataSettings`, `Repository`, `CrudRepository`, `SpecRepository`, specs, `Dialects` | Jimmer SQL, Jackson databind, HikariCP; Jimmer APT |
-| iridium-hot-reloading | `cc.asylum:iridium-hot-reloading` | `cc.asylum.iridium.reloading` | Java agent that reloads classes and rebuilds routes | `HotReloadingAgent`, `Reloader`, `ClassWatcher` | Iridium core and web |
+| iridium-hot-reloading | `cc.asylum:iridium-hot-reloading` | `cc.asylum.iridium.reloading` | Java agent that reloads classes and calls `Iridium.reload()` on the active `Iridium` bean | `HotReloadingAgent`, `Reloader`, `ClassWatcher` | Iridium core and iridium |
 
 ## Build and generation
 
 | Project | Coordinate | Package(s) | Purpose | Key types | Depends on |
 |---|---|---|---|---|---|
 | iridium-gradle | `cc.asylum:iridium-gradle-plugin` | `cc.asylum.iridium.gradle` | Gradle app, component, and extension plugins | `IridiumPlugin` (`cc.asylum.iridium`), `ExtensionPlugin` (`iridium.extension`), `ComponentPlugin` (`iridium.component`), `Resolver`, `Defaults`, `Wiring` | Shadow plugin |
-| iridium (aggregate) | `cc.asylum:iridium` | — | Umbrella artifact re-exporting the default framework modules | — | iridium-web, iridium-serialization, iridium-log, iridium-codegen, iridium-config |
+| iridium (bootstrap & aggregate) | `cc.asylum:iridium` | `cc.asylum.iridium` | Application entry point, startup banner, and umbrella artifact re-exporting default framework modules | `Main`, `Iridium`, `Banner` | iridium-core, iridium-event, iridium-log, iridium-web, iridium-config, iridium-validation, iridium-serialization |
 | iridium-bom | `cc.asylum:iridium-bom` | — | Version platform for framework and component modules | — | — |
 | forgery-api | `cc.asylum:forgery-api` | `cc.asylum.forgery` | Java source-generation model and API | `Forgery`, `SourceFile`, `SourceFileBuilder`, model/expr/stmt/type/member | — |
 | forgery-jodist | `cc.asylum:forgery-jodist` | `cc.asylum.forgery.jodist` | Jodist-backed source renderer | `JodistBackend`, `JavaFileRenderer`, `TypeRenderer`, `MemberRenderer` | forgery-api, Jodist |

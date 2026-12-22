@@ -88,7 +88,7 @@ It returns `void`. A registrar failure propagates as a runtime exception; it is 
 | `get(Class<T>)` with several matches | `IllegalStateException`: `Expected a single bean of type '<name>' but found N beans`; the ambiguity is cached. |
 | `all(Class<T> type)` | An immutable list of every assignable bean, in registration order; empty if none. |
 
-`WebServer.reload()` re-runs `BeanPool.initialize()` (and resets validation) before reloading routes. There is no request scope and no prototype scope.
+`iridium.reload()` re-runs `BeanPool.initialize()`, re-registers the `Iridium` instance, and invokes `reload()` on active (or discovered) `ApplicationLifecycle` participants (`ValidationLifecycle` resets and reinitializes validation, then `WebServerLifecycle` reloads routes). There is no request scope and no prototype scope.
 
 ## Bean ordering
 
@@ -113,19 +113,17 @@ At runtime, `get(Class)` uses `isInstance`, so a subclass matches a supertype lo
 
 ## Startup order
 
-`cc.asylum.iridium.web.Iridium.run(host, port, args)` is the web entry point. It performs the following in order:
+`new cc.asylum.iridium.Iridium(args).run()` is the application entry point (implementing `AutoCloseable` with `start()`, `reload()`, `stop()`, and `awaitShutdown()`). It performs the following in order:
 
-1. Prints the banner.
-2. Loads the first `ConfigInitializer` service and calls `prepare(args)`; `IridiumConfigInitializer` forwards this to `Config.prepare`.
+1. Loads discovered `ConfigInitializer` services and calls `prepare(args)`; `IridiumConfigInitializer` forwards this to `Config.prepare`.
+2. Prints the banner.
 3. Calls `BeanPool.initialize()`, which runs the generated registrars.
-4. Loads the `WebServer` service with `WebServer.load()`.
-5. Calls `server.start(port, host)`.
-6. Calls `server.registerRoutes()`.
-7. Logs `Iridium application listening on {}:{}`.
-8. Registers a JVM shutdown hook named `iridium-shutdown` that calls `server::stop`.
-9. Blocks on `CountDownLatch(1)` until the process is shut down.
+4. Discovers `ApplicationLifecycle` participants from `BeanPool` and `ServiceLoader` (deduplicated by concrete class, bean pool winning) and sorts them by ascending `priority()`.
+5. Calls `start()` on each participant (rolling back already-started participants in reverse order if startup fails). By default, `WebServerLifecycle` (priority `0`) reads `iridium.server.host`/`iridium.server.port` via `ConfigLookup`, starts the discovered `WebServer`, and registers routes; `EventBusLifecycle` (priority `100`) then publishes `StartupEvent`.
+6. Registers a JVM shutdown hook named `iridium-shutdown` that stops started participants in reverse priority order.
+7. Blocks on a shutdown latch if any started participant returns `keepAlive() == true`.
 
-Startup failures are not converted to `Result`; they propagate out of `Iridium.run`. The Gradle launcher `cc.asylum.iridium.Main` prepares configuration first, reads `iridium.server.host` (default `0.0.0.0`) and `iridium.server.port` (default `8080`), and then calls `Iridium.run`.
+Startup failures are not converted to `Result`; they propagate out of `start()` / `run()`. The Gradle launcher `cc.asylum.iridium.Main` simply delegates to `new Iridium(args).run()`.
 
 ## See also
 

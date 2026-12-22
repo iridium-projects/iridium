@@ -1,99 +1,52 @@
-# Shutdown
+# Shutdown & Application Lifecycle
 
-Shutdown is a list of `ShutdownHook` beans. The JVM hook registered by `Iridium.run` calls `WebServer.stop()`, which collects every hook from the bean pool, sorts them, and runs them. The runtime order is ascending: the smallest priority number runs first.
+Application startup, shutdown, and hot reload are coordinated by `ApplicationLifecycle` (`cc.asylum.iridium.core.lifecycle.ApplicationLifecycle`). The JVM shutdown hook registered by `new cc.asylum.iridium.Iridium(args).run()` (or an explicit `stop()` / `close()` call) stops all started participants in reverse priority order.
 
-## How shutdown is triggered
-
-`cc.asylum.iridium.web.Iridium.run` registers a JVM shutdown hook after the server starts and routes are registered:
+## `ApplicationLifecycle`
 
 ```java
-Runtime.getRuntime().addShutdownHook(new Thread(server::stop, "iridium-shutdown"));
-```
+package cc.asylum.iridium.core.lifecycle;
 
-The thread is named `iridium-shutdown`. `WebServer.stop()` is a default method:
-
-```java
-default void stop() {
-  BeanPool.instance().all(ShutdownHook.class).stream()
-      .sorted(Comparator.comparingInt(ShutdownHook::priority))
-      .forEach(ShutdownHook::run);
-}
-```
-
-Because the sort is `comparingInt`, a hook with priority `-1` runs before one with priority `0`, and `0` runs before `1000`. Hooks with the same priority keep their pool insertion order. If a hook throws, later hooks are not run and the exception escapes on the shutdown thread.
-
-A concrete server can add its own work around this. `UndertowWebServer.stop()` calls `WebServer.super.stop()` to run the hooks, then stops the Undertow listener.
-
-## `ShutdownHook`
-
-`ShutdownHook` (`cc.asylum.iridium.core.hook.ShutdownHook`) is a public functional interface, not an `@Internal` type:
-
-```java
-public interface ShutdownHook {
-  void run();
-
+public interface ApplicationLifecycle {
   default int priority() {
     return 0;
   }
+
+  default void start() {}
+
+  default void stop() {}
+
+  default void reload() {}
+
+  default boolean keepAlive() {
+    return false;
+  }
 }
 ```
 
-Implement it and register the instance as a bean:
+Implementations may be registered as beans in `BeanPool` or as `ServiceLoader` providers (`@ServiceProvider` / `META-INF/services/cc.asylum.iridium.core.lifecycle.ApplicationLifecycle`). When both exist for the same concrete class, the `BeanPool` instance takes precedence.
+
+Participants are started and reloaded in ascending `priority()` order (smallest number first) and stopped in reverse order (largest number first). If a participant fails during `start()`, already-started participants are rolled back in reverse order and any rollback failures are attached as suppressed exceptions.
+
+## How shutdown is triggered
+
+`cc.asylum.iridium.Iridium.start()` (called by `run()`) registers a JVM shutdown hook named `iridium-shutdown` whenever at least one lifecycle participant starts:
 
 ```java
-@Component
-public final class Metrics implements ShutdownHook {
-  @Override
-  public void run() {
-    flush();
-  }
-
-  @Override
-  public int priority() {
-    return 100;
-  }
-}
+Runtime.getRuntime().addShutdownHook(hook); // named "iridium-shutdown"
 ```
 
-`WebServer.stop()` discovers this bean through `BeanPool.instance().all(ShutdownHook.class)`, so an explicit `ShutdownHook` bean participates in the same ordering as generated hooks.
+When the hook runs, it clears the active lifecycle list, calls `stop()` on each started participant in reverse priority order (logging any errors without skipping remaining participants), and releases the keep-alive latch.
 
-## `@OnShutdown`
+## Built-in participants
 
-`@OnShutdown` (`cc.asylum.iridium.core.hook.OnShutdown`) marks a method to be wrapped in a generated hook. It has method target, `CLASS` retention, and `priority()` defaulting to `0`.
+| Priority | Participant | Module | Startup | Reload | Shutdown |
+| --- | --- | --- | --- | --- | --- |
+| `-100` | `ValidationLifecycle` | `iridium-validation` | — | `Validation.reset()` and `Validation.initialize()` | — |
+| `0` | `WebServerLifecycle` | `iridium-web` | Reads `iridium.server.host` / `iridium.server.port` via `ConfigLookup`, starts discovered `WebServer`, registers routes, requests `keepAlive()` | Reloads routes | Calls `server.stop()` |
+| `100` | `EventBusLifecycle` | `iridium-event` | Publishes `StartupEvent` synchronously | — | Publishes `ShutdownEvent` synchronously and stops `EventBus` |
 
-```java
-@Component
-public final class Database {
-  @OnShutdown(priority = -100)
-  public void close() {
-    // runs before hooks at the default priority
-  }
-}
-```
-
-`ShutdownContributor` processes the method after ordinary components. It:
-
-1. Requires the enclosing type to carry `@Register`; otherwise the compile error is `@OnShutdown methods must be declared on a @Register type`.
-2. Requires the enclosing bean name to be claimed; otherwise `no bean registered for '<name>'`.
-3. Registers an additional bean under `<owner qualified name>.<method>`, for example `app.Database.close`.
-4. Nests a private static class `<SimpleName><CapitalizedMethod>Hook`, for example `DatabaseCloseHook`, implementing `ShutdownHook`.
-5. Generates `run()` as `BeanPool.instance().get(Database.class).close()` and `priority()` as the annotation value.
-
-The generated hook does not replace the owner bean; it is an extra bean in the pool. The annotated method is called from the generated nested class, so it must be accessible to that generated code (normally `public`).
-
-## Runtime hooks
-
-- `EventBus.stop()` is an `@OnShutdown` method with the default priority `0`. It stops the event workers, joins them, and drains the lanes on the shutdown thread. See [Events](events.md).
-- A module can register a `ShutdownHook` bean directly. The data module, for example, exposes a hook at priority `1000` to close its data source after lower-priority hooks have run.
-
-## Ordering example
-
-| Priority | Hook | Runs |
-| --- | --- | --- |
-| `-100` | `Database.close` (`@OnShutdown`) | First |
-| `0` | `EventBus.stop`, other default hooks | Next |
-| `100` | Explicit `Metrics` bean | Next |
-| `1000` | Data source shutdown hook | Last |
+Because shutdown reverses priority order, `EventBusLifecycle` (`100`) publishes `ShutdownEvent` and drains the event bus before `WebServerLifecycle` (`0`) stops the HTTP server.
 
 ## See also
 
