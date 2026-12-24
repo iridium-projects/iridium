@@ -8,6 +8,7 @@ PROJECTS := \
 	components/iridium-json-avaje \
 	core/iridium-devtools \
 	components/iridium-xml-jackson \
+	components/iridium-netty-websocket \
 	extensions/iridium-openapi \
 	extensions/iridium-actuator
 
