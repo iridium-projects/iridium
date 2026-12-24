@@ -25,8 +25,12 @@ plugins {
   - `iridium.server.host` (default `0.0.0.0`)
   - `iridium.server.port` (default `8080`)
   - `iridium.server.offload-all` (default `false`)
-- Default component slots: Undertow (`web-server`), Avaje JSON (`json`),
-  Jackson XML (`xml`).
+- Default WebSocket config keys (when `iridium-ws` is enabled):
+  - `iridium.ws.host` (default `0.0.0.0`)
+  - `iridium.ws.port` (default `8081`)
+  - `iridium.ws.max-frame-size` (default `65536`, clamped `>= 1024`)
+  - `iridium.ws.client.url` (optional default outbound client target URL)
+- Dynamic component slots: default providers are wired dynamically from `requires` declared in `META-INF/iridium/module.properties` (`iridium-web` -> `iridium-web-undertow`, `iridium-serialization` -> `iridium-json-avaje` + `iridium-xml-jackson`). WebSockets are opt-in: add `implementation("cc.asylum:iridium-ws")` (or a `websocket` component) to dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws` processor.
 - Packaging: plain `jar` is disabled by default; `shadowJar` builds a fat JAR
   with `mergeServiceFiles()` so multiple `META-INF/services` registrars survive
   packaging, and excludes `META-INF/iridium/**`.
@@ -90,8 +94,9 @@ are registered as beans automatically without repeating route annotations.
 ### Config, Validation, Events, Middleware
 - **Config:** Lookup order is program args > env vars > system properties >
   classpath (`application.yml` / `application.yaml` / `application.properties`,
-  base then profile). Bind with `@Value` or `@ConfigurationProperties`; missing
-  required values fail startup via `unwrap()`.
+  base then profile). Bind with `@ConfigurationProperties` / `@Value` constructor
+  DI (avoid manual `Config.*` / `ConfigLookup` calls); missing required values
+  fail startup via `unwrap()`.
 - **Validation:** Use `@Valid`, constraint annotations (`@NotNull`, `@Email`,
   `@Size`, ...), and `@EscapeHtml`. Call `Validation.validate(obj)` (returns
   `Result`) and `Validation.escape(obj)`.

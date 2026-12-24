@@ -12,7 +12,7 @@ Sourced from `core/iridium-gradle/iridium-gradle-plugin/src/main/kotlin/cc/asylu
 
 ### `components { ... }` (`ComponentsSpec`)
 
-- `useDefaults`: `true` (adds Undertow, Avaje JSON, Jackson XML)
+- `useDefaults`: `true` (dynamically wires default providers for slots required by modules/extensions on the classpath: core `iridium` requires `web-server`, `json`, `xml`; adding `iridium-ws` requires `websocket`)
 - `disabledSlots`: empty set; helper `disable("web-server", ...)`
 - `declared`: empty list; helper `use("group:artifact[:version]")` (added to `implementation`)
 
@@ -73,3 +73,7 @@ When `inputSpec` is present, `compileJava` depends on `iridiumGenerateOpenApi` a
 - `annotationProcessor`: `iridium-codegen`, `iridium-core`, `iridium-event`,
   `iridium-web`, `iridium-config`, `iridium-validation`, `iridium-serialization`,
   `iridium-bean-graph`
+
+Optional module processors (such as `iridium-ws`) are mirrored dynamically when
+their `META-INF/iridium/module.properties` (`mirrorProcessor=true`) is discovered
+on the classpath rather than always added.

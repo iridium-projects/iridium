@@ -28,6 +28,8 @@ in the same change set or before cutting a release.
 | `templates/iridium-extension-template` | `.agents/skills/iridium-extension-development/` | `references/codegen-and-spi.md` |
 | `templates/iridium-component-template` | `.agents/skills/iridium-component-development/` | `references/slot-contracts.md` |
 
+> Also keep `components/iridium-websocket-netty/.agents/skills/iridium-component-development/` in sync when updating component skills.
+
 ### Root Workspace Skills (`.agents/skills/`)
 
 - `iridium-app-development/` (`SKILL.md`, `references/gradle-dsl-and-devtools.md`)
@@ -48,9 +50,9 @@ in the same change set or before cutting a release.
 | `iridium-validation` (`Validation`, `@Valid`, constraints, `@EscapeHtml`) | `project` (`SKILL.md` + `annotations-and-apis.md`) | `iridium-app-development` |
 | `iridium-serialization` (`@Serializable`, `ObjectMapper`, `JsonMapper`, `XMLMapper`, `SerializationContributor`) | `project` (`@Serializable`), `component` (`SKILL.md` + `slot-contracts.md`) | `iridium-module-authoring`, `iridium-codegen-processor` |
 | `iridium-event` (`@Event`, `@Subscribe`, `EventBus`, `StartupEvent`, `ShutdownEvent`) | `project` (`SKILL.md` + `annotations-and-apis.md`), `extension`, `component` (`WebServer.stop()`) | `iridium-app-development`, `iridium-codegen-processor` |
-| `iridium-ws` (`@WSController`, `WebSocketServer`) | `project` (`annotations-and-apis.md`), `component` (`SKILL.md` + `slot-contracts.md`) | `iridium-module-authoring` |
+| `iridium-ws` (`@WSController`, `WebSocketServer`, `WebSocket`, `WebSocketConfig`, `WebSocketEndpointResolver`, `WebSocketTargetEndpoint`, `WebSocketServerLifecycle`, `module.properties`) | `project` (`SKILL.md` + `annotations-and-apis.md`), `component` (`SKILL.md` + `slot-contracts.md`) | `iridium-module-authoring`, `iridium-app-development` |
 | `iridium-codegen` (`Processor`, `@ServiceProvider`, `@Register`, `@Generated`, `BeanContributor`, `BeanRegistration`, `SourceWriter`, `Registrar`, helpers) | `extension` (`SKILL.md` + `codegen-and-spi.md`), `component` (`@ServiceProvider` section) | `iridium-codegen-processor` |
-| `iridium-gradle` (app plugin DSL, tasks, defaults, slots, `iridium.component`/`iridium.extension`, `iridium.java`/`test`/`publish`/`settings`, version bumps) | All affected templates (`project` for `iridium { }` & tasks; `extension` for `iridiumExtension`; `component` for `iridiumComponent` & `Slots`) | `iridium-app-development`, `iridium-module-authoring`, `iridium-workspace-build`, `iridium-docs-and-release` |
+| `iridium-gradle` (app plugin DSL, tasks, defaults, slots, `Kind.MODULE`, `module.properties`, `requires`, `iridium.component`/`iridium.extension`, `iridium.java`/`test`/`publish`/`settings`, version bumps) | All affected templates (`project` for `iridium { }` & tasks; `extension` for `iridiumExtension`; `component` for `iridiumComponent` & `Slots`) | `iridium-app-development`, `iridium-module-authoring`, `iridium-workspace-build`, `iridium-docs-and-release` |
 | `extensions/iridium-openapi` or `extensions/iridium-actuator` | `project` (`SKILL.md` + `annotations-and-apis.md`) | `iridium-app-development` |
 
 ## Update Procedure
