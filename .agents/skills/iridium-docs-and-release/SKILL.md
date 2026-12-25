@@ -29,7 +29,7 @@ Verify docs changes:
 Always check the actual source before copying API details from older docs:
 
 - `@Service` in older docs has been renamed to `@ServiceProvider`
-  (`cc.asylum.iridium.codegen.ServiceProvider`).
+  (`io.iridium4j.codegen.ServiceProvider`).
 - `@Register` now supports `inherited = true`.
 - `core/iridium-framework/iridium-data` is split into `iridium-data-entity`,
   `iridium-data-migration`, `iridium-data-specification`, and

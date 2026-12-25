@@ -8,7 +8,7 @@ at compile time and discovered at startup through generated registrars and
 `@Component` classes plus controllers; the Gradle plugin supplies the default
 server, JSON, and XML components and a fat JAR.
 
-Group `cc.asylum`, framework version `27.0.0`. Requires Java 25 and Gradle 9.
+Group `io.iridium4j`, framework version `27.0.0`. Requires Java 25 and Gradle 9.
 
 ## Key features
 
@@ -34,11 +34,11 @@ Group `cc.asylum`, framework version `27.0.0`. Requires Java 25 and Gradle 9.
 
 ```kotlin
 plugins {
-    id("cc.asylum.iridium") version "27.0.0"
+    id("io.iridium4j") version "27.0.0"
 }
 ```
 
-The plugin defaults `application.mainClass` to `cc.asylum.iridium.Main`, so no
+The plugin defaults `application.mainClass` to `io.iridium4j.Main`, so no
 bootstrap class is needed.
 
 ```yaml

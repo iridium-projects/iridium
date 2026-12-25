@@ -4,7 +4,7 @@
 
 ## Annotations
 
-All annotations live in `cc.asylum.iridium.web.openapi.annotation` and have `CLASS` retention.
+All annotations live in `io.iridium4j.web.openapi.annotation` and have `CLASS` retention.
 
 | Annotation | Target | Purpose |
 |---|---|---|
@@ -22,11 +22,11 @@ All annotations live in `cc.asylum.iridium.web.openapi.annotation` and have `CLA
 ```java
 package app;
 
-import cc.asylum.iridium.web.controller.RestController;
-import cc.asylum.iridium.web.controller.mapping.GET;
-import cc.asylum.iridium.web.controller.mapping.POST;
-import cc.asylum.iridium.web.openapi.annotation.*;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.web.controller.RestController;
+import io.iridium4j.web.controller.mapping.GET;
+import io.iridium4j.web.controller.mapping.POST;
+import io.iridium4j.web.openapi.annotation.*;
+import io.iridium4j.web.response.Response;
 
 @OpenApiTag(name = "Customers", description = "Customer lookup and creation.")
 @RestController("/customers")

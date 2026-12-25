@@ -4,7 +4,7 @@ Middleware intercepts requests before they reach a route handler. It is an order
 
 ## Interface
 
-`cc.asylum.iridium.web.middleware.Middleware` is a `@FunctionalInterface`:
+`io.iridium4j.web.middleware.Middleware` is a `@FunctionalInterface`:
 
 ```java
 Response<?> handle(Request request, Next next) throws Exception;

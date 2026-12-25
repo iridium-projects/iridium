@@ -6,7 +6,7 @@
 
 ```kotlin
 dependencies {
-    implementation("cc.asylum:iridium-actuator:27.0.0")
+    implementation("io.iridium4j:iridium-actuator:27.0.0")
 }
 ```
 

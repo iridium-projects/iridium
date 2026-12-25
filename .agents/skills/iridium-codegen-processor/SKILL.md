@@ -17,7 +17,7 @@ scanning.
 
 ## Core Rules
 
-1. **Extend `cc.asylum.iridium.codegen.Processor`**:
+1. **Extend `io.iridium4j.codegen.Processor`**:
    - Override `getSupportedAnnotationTypes()`, `process(Processing)` (normal
      rounds), and optionally `finish(Processing)` (final round).
    - `Processor.process(Set, RoundEnvironment)` is `final` and always returns
@@ -31,7 +31,7 @@ scanning.
 
 ## Service Registration (`@ServiceProvider`)
 
-Use `cc.asylum.iridium.codegen.ServiceProvider` — **NOT** `@Service` (older
+Use `io.iridium4j.codegen.ServiceProvider` — **NOT** `@Service` (older
 docs still mention `@Service`, which no longer exists):
 
 ```java
@@ -47,8 +47,8 @@ public final class MyContributor implements BeanContributor { ... }
 | `isolating()` | `false` | Writes `ISOLATING` (`true`) or `AGGREGATING` (`false`) to `META-INF/gradle/incremental.annotation.processors`. |
 
 **Pitfall:** `ServiceProcessor` explicitly skips any class whose qualified
-name starts with `cc.asylum.iridium.codegen.`. Place processors and
-contributors in another package (e.g., `cc.asylum.iridium.<module>.processor`).
+name starts with `io.iridium4j.codegen.`. Place processors and
+contributors in another package (e.g., `io.iridium4j.<module>.processor`).
 
 ## Bean Stereotypes & Contributor SPIs
 
@@ -106,12 +106,12 @@ the full helper and Forgery API cheatsheet.
   `iridiumLibs.iridium.codegen` (author plugins already add `compileOnly` and
   `annotationProcessor` for you).
 - **ArchUnit boundary:** `iridium-codegen` MUST NOT depend on runtime modules
-  (`cc.asylum.iridium.{core,web,config,log}..`), enforced by
-  `core/iridium-framework/iridium-codegen/src/test/java/cc/asylum/iridium/codegen/ArchitectureTest.java`.
+  (`io.iridium4j.{core,web,config,log}..`), enforced by
+  `core/iridium-framework/iridium-codegen/src/test/java/io/iridium4j/codegen/ArchitectureTest.java`.
 - **Unit testing pattern:** Mock `ProcessingEnvironment`, `Filer` (capturing
   Java output into a `StringWriter`), `Elements`, `Types`, and
-  `RoundEnvironment`, using `cc.asylum.iridium.core.processor.Mirrors` helpers
-  (see `core/iridium-framework/iridium-core/src/test/java/cc/asylum/iridium/core/processor/bean/BeanProcessorTest.java`).
+  `RoundEnvironment`, using `io.iridium4j.core.processor.Mirrors` helpers
+  (see `core/iridium-framework/iridium-core/src/test/java/io/iridium4j/core/processor/bean/BeanProcessorTest.java`).
 
 ## Verification
 
@@ -123,4 +123,4 @@ the full helper and Forgery API cheatsheet.
    - `build/classes/java/main/META-INF/services/`
    - `build/classes/java/main/META-INF/gradle/incremental.annotation.processors`
 3. Verify the class uses `@ServiceProvider` (not `@Service`) and is not inside
-   package `cc.asylum.iridium.codegen.*`.
+   package `io.iridium4j.codegen.*`.

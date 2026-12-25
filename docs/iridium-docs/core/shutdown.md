@@ -1,11 +1,11 @@
 # Shutdown & Application Lifecycle
 
-Application startup, shutdown, and hot reload are coordinated by `ApplicationLifecycle` (`cc.asylum.iridium.core.lifecycle.ApplicationLifecycle`). The JVM shutdown hook registered by `new cc.asylum.iridium.Iridium(args).run()` (or an explicit `stop()` / `close()` call) stops all started participants in reverse priority order.
+Application startup, shutdown, and hot reload are coordinated by `ApplicationLifecycle` (`io.iridium4j.core.lifecycle.ApplicationLifecycle`). The JVM shutdown hook registered by `new io.iridium4j.Iridium(args).run()` (or an explicit `stop()` / `close()` call) stops all started participants in reverse priority order.
 
 ## `ApplicationLifecycle`
 
 ```java
-package cc.asylum.iridium.core.lifecycle;
+package io.iridium4j.core.lifecycle;
 
 public interface ApplicationLifecycle {
   default int priority() {
@@ -24,13 +24,13 @@ public interface ApplicationLifecycle {
 }
 ```
 
-Implementations may be registered as beans in `BeanPool` or as `ServiceLoader` providers (`@ServiceProvider` / `META-INF/services/cc.asylum.iridium.core.lifecycle.ApplicationLifecycle`). When both exist for the same concrete class, the `BeanPool` instance takes precedence.
+Implementations may be registered as beans in `BeanPool` or as `ServiceLoader` providers (`@ServiceProvider` / `META-INF/services/io.iridium4j.core.lifecycle.ApplicationLifecycle`). When both exist for the same concrete class, the `BeanPool` instance takes precedence.
 
 Participants are started and reloaded in ascending `priority()` order (smallest number first) and stopped in reverse order (largest number first). If a participant fails during `start()`, already-started participants are rolled back in reverse order and any rollback failures are attached as suppressed exceptions.
 
 ## How shutdown is triggered
 
-`cc.asylum.iridium.Iridium.start()` (called by `run()`) registers a JVM shutdown hook named `iridium-shutdown` whenever at least one lifecycle participant starts:
+`io.iridium4j.Iridium.start()` (called by `run()`) registers a JVM shutdown hook named `iridium-shutdown` whenever at least one lifecycle participant starts:
 
 ```java
 Runtime.getRuntime().addShutdownHook(hook); // named "iridium-shutdown"

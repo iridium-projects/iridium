@@ -2,7 +2,7 @@
 name: iridium-app-development
 description: >-
   Develops, configures, debugs, and tests Iridium applications (including
-  demos/* and templates/iridium-project-template) using the cc.asylum.iridium
+  demos/* and templates/iridium-project-template) using the io.iridium4j
   Gradle plugin, OpenAPI-first controllers, compile-time DI, and devtools tasks.
   Use when building or modifying Iridium apps, configuring the iridium { } DSL,
   or running iridiumDev, iridiumBeanGraph, iridiumGenerateOpenApi, or iridiumInfo.
@@ -16,11 +16,11 @@ Apply the application plugin in `build.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("cc.asylum.iridium") version "27.0.0"
+    id("io.iridium4j") version "27.0.0"
 }
 ```
 
-- Default `mainClass`: `cc.asylum.iridium.Main` (no bootstrap class required).
+- Default `mainClass`: `io.iridium4j.Main` (no bootstrap class required).
 - Default server config keys (`application.yml`, env vars, sysprops, or CLI args):
   - `iridium.server.host` (default `0.0.0.0`)
   - `iridium.server.port` (default `8080`)
@@ -30,7 +30,7 @@ plugins {
   - `iridium.ws.port` (default `8081`)
   - `iridium.ws.max-frame-size` (default `65536`, clamped `>= 1024`)
   - `iridium.ws.client.url` (optional default outbound client target URL)
-- Dynamic component slots: default providers are wired dynamically from `requires` declared in `META-INF/iridium/module.properties` (`iridium-web` -> `iridium-web-undertow`, `iridium-serialization` -> `iridium-json-avaje` + `iridium-xml-jackson`). WebSockets are opt-in: add `implementation("cc.asylum:iridium-ws")` (or a `websocket` component) to dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws` processor.
+- Dynamic component slots: default providers are wired dynamically from `requires` declared in `META-INF/iridium/module.properties` (`iridium-web` -> `iridium-web-undertow`, `iridium-serialization` -> `iridium-json-avaje` + `iridium-xml-jackson`). WebSockets are opt-in: add `implementation("io.iridium4j:iridium-ws")` (or a `websocket` component) to dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws` processor.
 - Packaging: plain `jar` is disabled by default; `shadowJar` builds a fat JAR
   with `mergeServiceFiles()` so multiple `META-INF/services` registrars survive
   packaging, and excludes `META-INF/iridium/**`.
@@ -55,7 +55,7 @@ Common tasks:
 
 ### Dependency Injection
 - Use `@Component` and `@Bean`. Hook startup/shutdown lifecycle via
-  `@Subscribe` on `StartupEvent` / `ShutdownEvent` (`cc.asylum.iridium.event.*`).
+  `@Subscribe` on `StartupEvent` / `ShutdownEvent` (`io.iridium4j.event.*`).
 - Every `@Register` type (including `@RestController`, `@WSController`,
   `@Component`) must have **exactly one constructor**.
 - Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,
@@ -80,7 +80,7 @@ Pattern from [demos/iridium-demo-tasks](../../../demos/iridium-demo-tasks/build.
 iridium {
     openApi {
         inputSpec.set(layout.projectDirectory.file("src/main/resources/openapi/tasks-api.yaml"))
-        basePackage.set("cc.asylum.iridium.demo.tasks")
+        basePackage.set("io.iridium4j.demo.tasks")
         openApiAnnotations.set(true)
     }
 }
@@ -88,7 +88,7 @@ iridium {
 
 `compileJava` automatically depends on `iridiumGenerateOpenApi`. Generated
 `*Api` interfaces carry `@Register(inherited = true)`, so implementing
-controllers (like [TaskController.java](../../../demos/iridium-demo-tasks/src/main/java/cc/asylum/iridium/demo/tasks/controller/TaskController.java))
+controllers (like [TaskController.java](../../../demos/iridium-demo-tasks/src/main/java/io/iridium4j/demo/tasks/controller/TaskController.java))
 are registered as beans automatically without repeating route annotations.
 
 ### Config, Validation, Events, Middleware
@@ -108,7 +108,7 @@ are registered as beans automatically without repeating route annotations.
 
 ## Fast In-Process Integration Testing
 
-Follow [TaskApiTest.java](../../../demos/iridium-demo-tasks/src/test/java/cc/asylum/iridium/demo/tasks/TaskApiTest.java)
+Follow [TaskApiTest.java](../../../demos/iridium-demo-tasks/src/test/java/io/iridium4j/demo/tasks/TaskApiTest.java)
 to test routing, middleware, validation, serialization, async events, actuator,
 and OpenAPI without binding a socket:
 

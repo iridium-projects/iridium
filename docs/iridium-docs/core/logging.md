@@ -36,7 +36,7 @@ iridium:
   log:
     root: INFO
     level:
-      cc.asylum.iridium: DEBUG
+      io.iridium4j: DEBUG
       com.example.app: TRACE
 ```
 
@@ -47,7 +47,7 @@ iridium:
   log:
     level:
       root: WARN
-      cc.asylum.iridium: DEBUG
+      io.iridium4j: DEBUG
 ```
 
 Because `LogConfig` is backed by `iridium-config`, profile files (`application-dev.yaml`), CLI arguments, environment variables, and system properties all work with standard precedence:
@@ -72,7 +72,7 @@ To customize the layout, add file or rolling appenders, enable JSON output, or c
 
 ## Runtime adjustment
 
-`cc.asylum.iridium.log.LogLevels` exposes static helpers (`setRoot`, `set`, `apply`, `parse`) for programmatically changing Log4j 2 levels at runtime.
+`io.iridium4j.log.LogLevels` exposes static helpers (`setRoot`, `set`, `apply`, `parse`) for programmatically changing Log4j 2 levels at runtime.
 
 ## See also
 

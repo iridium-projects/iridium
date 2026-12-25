@@ -1,8 +1,8 @@
 # Codegen & Forgery API Reference
 
-Quick reference for `cc.asylum.iridium.codegen` and `cc.asylum.forgery`.
+Quick reference for `io.iridium4j.codegen` and `io.iridium4j.forgery`.
 
-## `cc.asylum.iridium.codegen` Helpers
+## `io.iridium4j.codegen` Helpers
 
 ### Writing (`codegen.write`)
 
@@ -32,13 +32,13 @@ Quick reference for `cc.asylum.iridium.codegen` and `cc.asylum.forgery`.
 
 ### Model & Diagnostics (`codegen.model`)
 
-- **`Elements`**: `rootPackage()` (`"cc.asylum.iridium"`), `packageOf(elements, el)`, `generatedPackage(elements, origins[, subpackage])` (common prefix + `.gen`, fallback `cc.asylum.iridium.gen`), `commonPrefix(...)`, `decapitalize(s)`, `rootTypes(round, kinds...)`, `annotatedTypes(round, ann, kind)`, `annotatedMethods(round, ann)`, `constructor(TypeElement)` (returns `null` if 0 or >1 constructors)
+- **`Elements`**: `rootPackage()` (`"io.iridium4j"`), `packageOf(elements, el)`, `generatedPackage(elements, origins[, subpackage])` (common prefix + `.gen`, fallback `io.iridium4j.gen`), `commonPrefix(...)`, `decapitalize(s)`, `rootTypes(round, kinds...)`, `annotatedTypes(round, ann, kind)`, `annotatedMethods(round, ann)`, `constructor(TypeElement)` (returns `null` if 0 or >1 constructors)
 - **`Mirrors`**: `meta(el, metaClass)`, `inheritedMeta(types, typeEl, metaClass, predicate)`, `withMeta(el, metaClass)`, `hasMeta(el, metaClass)`, `of(el, annClass)`, `all(el, annClass)`, `qualified(mirror)`, `member(elements, mirror, name)`, `memberValue(mirror, name)`, `string(mirror|el, ..., fallback)`, `bool(mirror, member, fallback)`
 - **`Diagnostics`**: `error(messager, el, msg)`, `error(messager, el, mirror, value, msg)`, `warning(messager, el, msg)`
 
-## `cc.asylum.forgery` (Standalone Generators)
+## `io.iridium4j.forgery` (Standalone Generators)
 
-Modules: `cc.asylum:forgery-api` (model/builders/SPI) and `cc.asylum:forgery-jodist` (`JodistBackend`, `id() = "jodist"`).
+Modules: `io.iridium4j:forgery-api` (model/builders/SPI) and `io.iridium4j:forgery-jodist` (`JodistBackend`, `id() = "jodist"`).
 
 - **Entry point**: `Forgery.file(pkg, src -> { ... })`, `Forgery.using(new JodistBackend()).render(file)` / `.writeTo(file, appendable|path|filer)`.
 - **Type builders**: `src.class_`, `src.interface_`, `src.record_`, `src.enum_`, `src.annotation_`.

@@ -65,8 +65,8 @@ The failure message tells you to add the matching format component.
 
 | Component | Provides | Service file | Implementation |
 |---|---|---|---|
-| `iridium-json-avaje` | JSON | `META-INF/services/cc.asylum.iridium.serialization.json.JsonMapper` | `AvajeJsonMapper` (Avaje Jsonb) |
-| `iridium-xml-jackson` | XML | `META-INF/services/cc.asylum.iridium.serialization.xml.XMLMapper` | `JacksonXmlMapper` (Jackson XML) |
+| `iridium-json-avaje` | JSON | `META-INF/services/io.iridium4j.serialization.json.JsonMapper` | `AvajeJsonMapper` (Avaje Jsonb) |
+| `iridium-xml-jackson` | XML | `META-INF/services/io.iridium4j.serialization.xml.XMLMapper` | `JacksonXmlMapper` (Jackson XML) |
 
 `AvajeJsonMapper` delegates to `Jsonb.instance()` or an explicit `Jsonb`. It rejects any target whose format is not `JSON`. Compile-time support comes from `AvajeSerializationContributor`, which adds an Avaje `@Json.Import` annotation to a generated helper class unless the type already declares `@Json`.
 

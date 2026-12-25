@@ -4,7 +4,7 @@
 
 ## Setup
 
-Build the agent jar and attach it with `-javaagent`. The jar manifest sets `Premain-Class` and `Agent-Class` to `cc.asylum.iridium.reloading.agent.HotReloadingAgent` and `Can-Redefine-Classes: true`.
+Build the agent jar and attach it with `-javaagent`. The jar manifest sets `Premain-Class` and `Agent-Class` to `io.iridium4j.reloading.agent.HotReloadingAgent` and `Can-Redefine-Classes: true`.
 
 ```groovy
 dependencies {

@@ -30,10 +30,10 @@ own processor:
 `@RestController`, `@WSController`, and `@HttpClient`. A processor collects the
 root types, constructs each with `new Type(pool.get(ArgType.class))`, and writes
 a `public final` registrar annotated `@Generated`. The registrar implements
-`cc.asylum.iridium.core.bean.BeanRegistrar` and is listed in:
+`io.iridium4j.core.bean.BeanRegistrar` and is listed in:
 
 ```text
-META-INF/services/cc.asylum.iridium.core.bean.BeanRegistrar
+META-INF/services/io.iridium4j.core.bean.BeanRegistrar
 ```
 
 `ServiceProcessor` writes the `META-INF/services` entries for `@Service` types
@@ -94,7 +94,7 @@ or invalid-value error.
 
 `iridium-web` defines the `WebServer` interface but does not open a socket. A
 component implements it and is listed in
-`META-INF/services/cc.asylum.iridium.web.webserver.WebServer`.
+`META-INF/services/io.iridium4j.web.webserver.WebServer`.
 `WebServer.load()` takes the first `ServiceLoader` hit and throws
 `No WebServer implementation on classpath` when none exists. The Gradle plugin
 selects Undertow by default; another component can replace it.
@@ -161,20 +161,20 @@ core
   <- messaging <- ws (core, messaging, validation, serialization)
 ```
 
-The aggregate `cc.asylum:iridium` re-exports web, serialization, log, codegen,
+The aggregate `io.iridium4j:iridium` re-exports web, serialization, log, codegen,
 and config. The server, JSON, and XML implementations are separate components.
 
 ## Extension and component model
 
 The framework has fixed slots. A **component** fills one slot and the app needs
 exactly one provider per slot. The known slots are `web-server`, `json`, and
-`xml`. A component applies the `iridium.component` plugin, declares
+`xml`. A component applies the `io.iridium4j.component` plugin, declares
 `provides`, and the plugin writes `META-INF/iridium/component.properties`. The
 app plugin reads that descriptor at compile time; two declared providers of one
 slot fail the build.
 
 An **extension** is optional. OpenAPI, data, actuator, and hot reloading are
-extensions. An extension applies `iridium.extension`, which pulls in the BOM,
+extensions. An extension applies `io.iridium4j.extension`, which pulls in the BOM,
 core, and the standard processors; extra processors are declared in the
 extension. The plugin writes `META-INF/iridium/extension.properties`. An app
 opts in with a normal dependency, and the app plugin mirrors the extension onto

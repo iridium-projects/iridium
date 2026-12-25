@@ -4,7 +4,7 @@ Iridium wires objects at compile time. You annotate a type or a factory method; 
 
 ## Marking a type
 
-`@Component` (`cc.asylum.iridium.core.component.Component`) is a type annotation with no members. It is itself meta-annotated with `@Register`, so the bean processor treats every `@Component` type as a bean.
+`@Component` (`io.iridium4j.core.component.Component`) is a type annotation with no members. It is itself meta-annotated with `@Register`, so the bean processor treats every `@Component` type as a bean.
 
 ```java
 @Component
@@ -21,7 +21,7 @@ The bean name is the decapitalized simple name: `Greeter` becomes `greeter`. A c
 
 ## `@Register` and generated registrars
 
-`@Register` (`cc.asylum.iridium.codegen.Register`) is a meta-annotation for annotations whose usages become beans. `@Component` uses the default empty suffix, so the annotated type is constructed directly. A custom annotation can set a suffix:
+`@Register` (`io.iridium4j.codegen.Register`) is a meta-annotation for annotations whose usages become beans. `@Component` uses the default empty suffix, so the annotated type is constructed directly. A custom annotation can set a suffix:
 
 ```java
 @Register(suffix = "Client")
@@ -31,10 +31,10 @@ public @interface MyClient {
 
 For a type `app.Foo`, a non-empty suffix constructs `app.FooClient` and does not inspect the annotated type's constructor. Suffixed beans are registered after ordinary constructed types.
 
-`BeanProcessor` supports every annotation (`"*"`). It writes `BeanRegistrarGenerated` implementing `BeanRegistrar`, with a `register(BeanPool pool)` method, into `<common package>.gen` (or `cc.asylum.iridium.gen` when the roots share no package). It also writes the service entry:
+`BeanProcessor` supports every annotation (`"*"`). It writes `BeanRegistrarGenerated` implementing `BeanRegistrar`, with a `register(BeanPool pool)` method, into `<common package>.gen` (or `io.iridium4j.gen` when the roots share no package). It also writes the service entry:
 
 ```text
-META-INF/services/cc.asylum.iridium.core.bean.BeanRegistrar
+META-INF/services/io.iridium4j.core.bean.BeanRegistrar
 ```
 
 If there is nothing to register, no file is written. A generated registrar looks like this:
@@ -53,7 +53,7 @@ Framework modules extend generation through `BeanContributor` services. `BeanPro
 
 ## Factory methods
 
-`@Bean` (`cc.asylum.iridium.core.bean.Bean`) marks a factory method. Retention is `SOURCE`; the method name becomes the bean name.
+`@Bean` (`io.iridium4j.core.bean.Bean`) marks a factory method. Retention is `SOURCE`; the method name becomes the bean name.
 
 ```java
 @Component
@@ -69,7 +69,7 @@ public final class Clients {
 
 ## BeanPool lifecycle
 
-`BeanPool` (`cc.asylum.iridium.core.bean.BeanPool`) is a process-wide singleton. It is marked `@Internal`; application code normally receives dependencies through constructor injection instead of calling the pool.
+`BeanPool` (`io.iridium4j.core.bean.BeanPool`) is a process-wide singleton. It is marked `@Internal`; application code normally receives dependencies through constructor injection instead of calling the pool.
 
 `BeanPool.initialize()`:
 
@@ -109,11 +109,11 @@ At runtime, `get(Class)` uses `isInstance`, so a subclass matches a supertype lo
 
 ## `@Internal`
 
-`@Internal` (`cc.asylum.iridium.core.annotation.Internal`) marks framework types that are not public API. The processor `InternalUsageProcessor` scans compilation roots outside the framework and emits a warning for each referenced internal type: `Usage of internal type '<name>' may change or be removed without notice.` It is a warning, not an error, and has no runtime effect. `BeanPool`, `BeanRegistrar`, and `ConfigInitializer` are internal.
+`@Internal` (`io.iridium4j.core.annotation.Internal`) marks framework types that are not public API. The processor `InternalUsageProcessor` scans compilation roots outside the framework and emits a warning for each referenced internal type: `Usage of internal type '<name>' may change or be removed without notice.` It is a warning, not an error, and has no runtime effect. `BeanPool`, `BeanRegistrar`, and `ConfigInitializer` are internal.
 
 ## Startup order
 
-`new cc.asylum.iridium.Iridium(args).run()` is the application entry point (implementing `AutoCloseable` with `start()`, `reload()`, `stop()`, and `awaitShutdown()`). It performs the following in order:
+`new io.iridium4j.Iridium(args).run()` is the application entry point (implementing `AutoCloseable` with `start()`, `reload()`, `stop()`, and `awaitShutdown()`). It performs the following in order:
 
 1. Loads discovered `ConfigInitializer` services and calls `prepare(args)`; `IridiumConfigInitializer` forwards this to `Config.prepare`.
 2. Prints the banner.
@@ -123,7 +123,7 @@ At runtime, `get(Class)` uses `isInstance`, so a subclass matches a supertype lo
 6. Registers a JVM shutdown hook named `iridium-shutdown` that stops started participants in reverse priority order.
 7. Blocks on a shutdown latch if any started participant returns `keepAlive() == true`.
 
-Startup failures are not converted to `Result`; they propagate out of `start()` / `run()`. The Gradle launcher `cc.asylum.iridium.Main` simply delegates to `new Iridium(args).run()`.
+Startup failures are not converted to `Result`; they propagate out of `start()` / `run()`. The Gradle launcher `io.iridium4j.Main` simply delegates to `new Iridium(args).run()`.
 
 ## See also
 

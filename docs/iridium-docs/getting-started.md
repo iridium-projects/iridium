@@ -16,7 +16,7 @@ its annotation processors.
 
 ```kotlin
 plugins {
-    id("cc.asylum.iridium") version "27.0.0"
+    id("io.iridium4j") version "27.0.0"
 }
 
 group = "com.example"
@@ -27,7 +27,7 @@ repositories {
 }
 ```
 
-The plugin puts the aggregate `cc.asylum:iridium` on the implementation
+The plugin puts the aggregate `io.iridium4j:iridium` on the implementation
 classpath and the processors (`iridium-codegen`, `iridium-core`, `iridium-web`,
 `iridium-config`, `iridium-serialization`, `iridium-ws`) on the annotation
 processor path. It adds the default components Undertow, Avaje JSON, and Jackson
@@ -35,8 +35,8 @@ XML unless you declare a replacement.
 
 ## Entry point
 
-The default `application.mainClass` is `cc.asylum.iridium.Main`. You do not
-write a bootstrap class. `Main` calls `new cc.asylum.iridium.Iridium(args).run()`,
+The default `application.mainClass` is `io.iridium4j.Main`. You do not
+write a bootstrap class. `Main` calls `new io.iridium4j.Iridium(args).run()`,
 which prepares configuration, prints the banner, builds the bean pool, starts
 discovered `ApplicationLifecycle` participants (such as `WebServerLifecycle` and
 `EventBusLifecycle`), and blocks until the JVM shuts down while any participant
@@ -73,10 +73,10 @@ and its `value()` is the route prefix for every method.
 ```java
 package com.example;
 
-import cc.asylum.iridium.web.controller.RestController;
-import cc.asylum.iridium.web.controller.mapping.GET;
-import cc.asylum.iridium.web.controller.parameter.RequestParam;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.web.controller.RestController;
+import io.iridium4j.web.controller.mapping.GET;
+import io.iridium4j.web.controller.parameter.RequestParam;
+import io.iridium4j.web.response.Response;
 
 @RestController("/api")
 public final class HelloController {
@@ -100,8 +100,8 @@ placeholder:
 ```java
 package com.example;
 
-import cc.asylum.iridium.config.Value;
-import cc.asylum.iridium.core.component.Component;
+import io.iridium4j.config.Value;
+import io.iridium4j.core.component.Component;
 
 @Component
 public final class GreetingService {
@@ -125,8 +125,8 @@ is prepended to each component name, and `@Default` supplies a fallback.
 ```java
 package com.example;
 
-import cc.asylum.iridium.config.ConfigurationProperties;
-import cc.asylum.iridium.config.Default;
+import io.iridium4j.config.ConfigurationProperties;
+import io.iridium4j.config.Default;
 
 @ConfigurationProperties("greeting")
 public record GreetingConfig(String prefix, @Default("!") String suffix) {

@@ -4,7 +4,7 @@ Configuration is a process-wide map of strings. Values come from program argumen
 
 ## The `Config` API
 
-`cc.asylum.iridium.config.Config` is the runtime access point. It is backed by `Sources`, which loads and layers the four sources. Arguments, system properties, and files are stored in a `SourceLayer`: a map of exact keys plus a map of canonical, relaxed keys. Environment variables are a separate map consulted between arguments and system properties. `ConfigFiles` fills the file layer; `Sources` checks the four sources in order.
+`io.iridium4j.config.Config` is the runtime access point. It is backed by `Sources`, which loads and layers the four sources. Arguments, system properties, and files are stored in a `SourceLayer`: a map of exact keys plus a map of canonical, relaxed keys. Environment variables are a separate map consulted between arguments and system properties. `ConfigFiles` fills the file layer; `Sources` checks the four sources in order.
 
 | Method | Returns |
 | --- | --- |
@@ -93,7 +93,7 @@ With profile `dev`, the loader reads the base files and then `application-dev.pr
 
 ## Binding with annotations
 
-`@Value` (`cc.asylum.iridium.config.Value`) is placed on a constructor parameter. Its string must be a placeholder after trimming:
+`@Value` (`io.iridium4j.config.Value`) is placed on a constructor parameter. Its string must be a placeholder after trimming:
 
 ```java
 @Component
@@ -108,7 +108,7 @@ public final class Server {
 
 `${key}` is required; `${key:default}` supplies a fallback. The placeholder default beats `@Default`. A value that is not a placeholder fails compilation with `@Value must be a placeholder like ${key} or ${key:default}`. `@Value` cannot inject a `@ConfigurationProperties` type; inject that type as its own constructor parameter.
 
-`@ConfigurationProperties` (`cc.asylum.iridium.config.ConfigurationProperties`) marks a concrete, non-generic class or record as a bean bound from a prefix:
+`@ConfigurationProperties` (`io.iridium4j.config.ConfigurationProperties`) marks a concrete, non-generic class or record as a bean bound from a prefix:
 
 ```java
 @ConfigurationProperties("server")
@@ -132,7 +132,7 @@ public final class Server {
 
 A `@ConfigurationProperties` type must have one public constructor, and the prefix may contain letters, digits, `.`, `-`, and `_` (no leading dot, trailing dot, or `..`). It cannot be combined with `@Component`: the processor reports `@ConfigurationProperties cannot be combined with @Component`.
 
-`@Default` (`cc.asylum.iridium.config.Default`) declares a compile-time fallback on a constructor parameter or record component. An invalid default fails compilation with `invalid default '<value>'`; an enum default must be the exact constant name. `@Default` is not supported on collections, maps, or nested objects. `@Nullable` (`cc.asylum.iridium.validation.annotation.Nullable`) makes an absent scalar `null`, an `Optional<T>` empty, and an absent nested object `null`; it is not valid on a primitive.
+`@Default` (`io.iridium4j.config.Default`) declares a compile-time fallback on a constructor parameter or record component. An invalid default fails compilation with `invalid default '<value>'`; an enum default must be the exact constant name. `@Default` is not supported on collections, maps, or nested objects. `@Nullable` (`io.iridium4j.validation.annotation.Nullable`) makes an absent scalar `null`, an `Optional<T>` empty, and an absent nested object `null`; it is not valid on a primitive.
 
 ## Binding walk
 

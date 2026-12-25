@@ -6,21 +6,21 @@ Forgery is a Java source-generation library. It models a source file as immutabl
 
 | Module | Package root | Role |
 |---|---|---|
-| `forgery-api` | `cc.asylum.forgery` | Model, builders, expressions, statements, SPI |
-| `forgery-jodist` | `cc.asylum.forgery.jodist` | Jodist renderer |
+| `forgery-api` | `io.iridium4j.forgery` | Model, builders, expressions, statements, SPI |
+| `forgery-jodist` | `io.iridium4j.forgery.jodist` | Jodist renderer |
 
-- Group `cc.asylum`, version `27.0.0` unless `releaseVersion` overrides it.
+- Group `io.iridium4j`, version `27.0.0` unless `releaseVersion` overrides it.
 - `forgery-jodist` depends on `forgery-api` with `api`, so one dependency gives both.
 - The renderer uses Jodist `2.0.1` (`com.io7m.jodist`).
 - Both modules use a Java 25 toolchain.
 
 ```kotlin
 dependencies {
-    implementation("cc.asylum:forgery-jodist:27.0.0")
+    implementation("io.iridium4j:forgery-jodist:27.0.0")
 }
 ```
 
-Use `cc.asylum:forgery-api` alone only when the model is enough and rendering happens elsewhere.
+Use `io.iridium4j:forgery-api` alone only when the model is enough and rendering happens elsewhere.
 
 ## Entry point
 
@@ -41,7 +41,7 @@ The model is split the way a Java file is split. All result types are immutable 
 
 ### Types
 
-`cc.asylum.forgery.type` contains the builders: `ClassBuilder`, `InterfaceBuilder`, `RecordBuilder`, `EnumBuilder`, `AnnotationBuilder`, and the shared `TypeBuilder`. `ElementSupport` implements the fluent modifier, annotation, and Javadoc contracts:
+`io.iridium4j.forgery.type` contains the builders: `ClassBuilder`, `InterfaceBuilder`, `RecordBuilder`, `EnumBuilder`, `AnnotationBuilder`, and the shared `TypeBuilder`. `ElementSupport` implements the fluent modifier, annotation, and Javadoc contracts:
 
 - `Modifiable`: `modifiers`, `addModifier`, and shorthands such as `public_()`, `private_()`, `final_()`, `static_()`, `sealed_()`.
 - `Annotatable`: `annotation(Class)`, `annotation(TypeRef)`, and `annotation(Class, configure)`.
@@ -49,7 +49,7 @@ The model is split the way a Java file is split. All result types are immutable 
 
 `TypeBuilder` adds `typeVariable`, `implements_`, `permits`, `method(name, configure)`, `field(type, name, configure)`, the `nested*` builders, `staticInitializer`, `initializer`, `inPackage`, and `build`. `ClassBuilder` adds `extends_` and `constructor`; `InterfaceBuilder` adds `extends_`; `RecordBuilder` adds `component` and `compactConstructor`; `EnumBuilder` adds `constant` and `constructor`; `AnnotationBuilder` adds `member`.
 
-The corresponding immutable declarations are in `cc.asylum.forgery.model`: `TypeDecl`, `TypeKind`, `FieldSpec`, `MethodSpec`, `ParameterSpec`, `RecordComponentSpec`, `EnumConstantSpec`, `AnnotationMemberSpec`, `AnnotationUse`, `StaticImport`, `TypeVar`, `Javadoc`, `Mods`, and `Names`.
+The corresponding immutable declarations are in `io.iridium4j.forgery.model`: `TypeDecl`, `TypeKind`, `FieldSpec`, `MethodSpec`, `ParameterSpec`, `RecordComponentSpec`, `EnumConstantSpec`, `AnnotationMemberSpec`, `AnnotationUse`, `StaticImport`, `TypeVar`, `Javadoc`, `Mods`, and `Names`.
 
 ### Type references
 
@@ -61,17 +61,17 @@ The corresponding immutable declarations are in `cc.asylum.forgery.model`: `Type
 
 `ClassRef` holds a package and a chain of simple names; it exposes `simpleName()`, `canonicalName()`, and `nested(name)`. Primitives, arrays, parameters, type variables, and wildcards have their own `TypeRef` implementations.
 
-The Jodist renderer converts a `TypeRef` to a Jodist `com.io7m.jodist.TypeName` through `cc.asylum.forgery.jodist.render.TypeNames.of(TypeRef)`. That is the only place the model meets Jodist's own type model.
+The Jodist renderer converts a `TypeRef` to a Jodist `com.io7m.jodist.TypeName` through `io.iridium4j.forgery.jodist.render.TypeNames.of(TypeRef)`. That is the only place the model meets Jodist's own type model.
 
 ### Expressions
 
-`cc.asylum.forgery.expr.Expr` is a sealed hierarchy of immutable expressions. Static factories create leaves: `lit`, `textBlock`, `nil`, `this_`, `super_`, `classLit`, `staticField`, `new_`, `newArray`, `invokeStatic`, `lambda`, `methodRef`. Default combinators build larger expressions: `field`, `arrayGet`, `invoke`, `cast`, `instanceOf`, `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `and`, `or`, `not`, `plus`, `minus`, `times`, `div`, `rem`, `negate`, `concat`, `ternary`.
+`io.iridium4j.forgery.expr.Expr` is a sealed hierarchy of immutable expressions. Static factories create leaves: `lit`, `textBlock`, `nil`, `this_`, `super_`, `classLit`, `staticField`, `new_`, `newArray`, `invokeStatic`, `lambda`, `methodRef`. Default combinators build larger expressions: `field`, `arrayGet`, `invoke`, `cast`, `instanceOf`, `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `and`, `or`, `not`, `plus`, `minus`, `times`, `div`, `rem`, `negate`, `concat`, `ternary`.
 
 Backends own parenthesization based on each node's precedence.
 
 ### Statements
 
-`cc.asylum.forgery.stmt.Stmt` is a sealed hierarchy: expression, return, throw, assign, local declaration, `if`, `while`, `do-while`, `for`, enhanced `for`, `switch`, `try`, `synchronized`, `break`, `continue`, `super(...)`, `this(...)`, and nested blocks.
+`io.iridium4j.forgery.stmt.Stmt` is a sealed hierarchy: expression, return, throw, assign, local declaration, `if`, `while`, `do-while`, `for`, enhanced `for`, `switch`, `try`, `synchronized`, `break`, `continue`, `super(...)`, `this(...)`, and nested blocks.
 
 `Block` is the mutable builder used inside method bodies. It provides `local`, `assign`, `expr`, `invoke`, `return_`, `throw_`, `if_` (returning an `IfChain`), `while_`, `doWhile`, `for_` (with `ForBuilder`), `forEach`, `switch_` (with `SwitchBuilder`), `try_` (with `TryBuilder`), `synchronized_`, `break_`, `continue_`, `super_`, `this_`, `param`, and `add`. `Stmts.freeze` returns a deeply immutable statement tree.
 
@@ -92,15 +92,15 @@ public interface JavaSourceBackend {
 `JodistBackend` implements it with id `"jodist"`. It renders each top-level type as its own Jodist `JavaFile`; `JavaFileRenderer.render(SourceFile)` performs the conversion. Writing to a `Path` refuses to escape the target directory. The backend is stateless and safe to reuse. It is registered at:
 
 ```text
-META-INF/services/cc.asylum.forgery.spi.JavaSourceBackend
+META-INF/services/io.iridium4j.forgery.spi.JavaSourceBackend
 ```
 
 ## Example
 
 ```java
-import cc.asylum.forgery.Forgery;
-import cc.asylum.forgery.SourceFile;
-import cc.asylum.forgery.expr.Expr;
+import io.iridium4j.forgery.Forgery;
+import io.iridium4j.forgery.SourceFile;
+import io.iridium4j.forgery.expr.Expr;
 
 final SourceFile file = Forgery.file("com.example", src -> {
   src.class_("HelloWorld", c -> {
@@ -123,7 +123,7 @@ final String source = file.render();
 Bind a specific backend when you do not want `ServiceLoader` discovery:
 
 ```java
-import cc.asylum.forgery.jodist.JodistBackend;
+import io.iridium4j.forgery.jodist.JodistBackend;
 
 final String source = Forgery.using(new JodistBackend()).render(file);
 ```

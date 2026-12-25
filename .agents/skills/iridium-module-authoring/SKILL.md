@@ -4,7 +4,7 @@ description: >-
   Scaffolds and implements new Iridium components, extensions, devtools,
   templates, and framework modules, including slot/descriptor configuration and
   @Internal visibility rules. Use when adding a new repo or subproject to
-  iridium-workspace or configuring iridium.component / iridium.extension plugins.
+  iridium-workspace or configuring io.iridium4j.component / io.iridium4j.extension plugins.
 ---
 
 # Iridium Module Authoring
@@ -13,14 +13,14 @@ description: >-
 
 | Kind | Gradle Plugin | Use When | Descriptor / Slot |
 | --- | --- | --- | --- |
-| **Component** | `iridium.component` | Replacing or implementing a mutually exclusive framework slot. | `META-INF/iridium/component.properties` (`provides.set("<slot>")`). |
-| **Extension** | `iridium.extension` | Adding optional routes, beans, or processors alongside the stack. | `META-INF/iridium/extension.properties` (no slot). |
+| **Component** | `io.iridium4j.component` | Replacing or implementing a mutually exclusive framework slot. | `META-INF/iridium/component.properties` (`provides.set("<slot>")`). |
+| **Extension** | `io.iridium4j.extension` | Adding optional routes, beans, or processors alongside the stack. | `META-INF/iridium/extension.properties` (no slot). |
 | **Devtool** | `java-library`, `iridium.java`, `iridium.publish`, `iridium.test` | Standalone build/dev tool, Java agent, or CLI under `core/iridium-devtools/`. | None. |
 | **Framework module** | `iridium.java`, `iridium.publish`, `iridium.test` | Core capability under `core/iridium-framework/`. | Optional `META-INF/iridium/module.properties` (`requires=<slots>`, `mirrorProcessor=true`) when the module needs component slots or ships an annotation processor. |
 
 ### Component Slots (`Slots.kt`)
 
-Known mutually exclusive slots in `core/iridium-gradle/iridium-gradle-plugin/src/main/kotlin/cc/asylum/iridium/gradle/model/Slots.kt`:
+Known mutually exclusive slots in `core/iridium-gradle/iridium-gradle-plugin/src/main/kotlin/io/iridium4j/gradle/model/Slots.kt`:
 
 - `web-server` (default: `iridium-web-undertow`, `mirrorProcessor = false`)
 - `json` (default: `iridium-json-avaje`, `mirrorProcessor = true`, adds `io.avaje:avaje-jsonb-generator`)
@@ -60,7 +60,7 @@ make new-devtool NAME=iridium-my-tool
 1. Add the new path in dependency order to `PROJECTS` in [Makefile](../../../Makefile).
 2. Add the version and library alias in `core/iridium-gradle/gradle/libs.versions.toml` and constraint in `core/iridium-gradle/iridium-platform/build.gradle.kts` (and `core/iridium-framework/iridium-bom/build.gradle.kts` if it is a framework module).
 3. Register the submodule in [.gitmodules](../../../.gitmodules) after creating and pushing the remote repo.
-4. Update `core/iridium-gradle/iridium-gradle-plugin/src/main/kotlin/cc/asylum/iridium/gradle/resolve/Defaults.kt` **only** if replacing a default slot provider.
+4. Update `core/iridium-gradle/iridium-gradle-plugin/src/main/kotlin/io/iridium4j/gradle/resolve/Defaults.kt` **only** if replacing a default slot provider.
 
 ## DI, Configuration & Transport-Agnostic Design
 
@@ -73,11 +73,11 @@ make new-devtool NAME=iridium-my-tool
 
 ## Framework Invariants & Conventions
 
-- **`@Internal` visibility fence:** `InternalUsageProcessor` warns on references to `@Internal` types (e.g., `Router`, `WebRegistrar`, `WebServer`) from packages outside `cc.asylum.iridium.*`. Keep internal integration classes under `cc.asylum.iridium.*`.
+- **`@Internal` visibility fence:** `InternalUsageProcessor` warns on references to `@Internal` types (e.g., `Router`, `WebRegistrar`, `WebServer`) from packages outside `io.iridium4j.*`. Keep internal integration classes under `io.iridium4j.*`.
 - **Service contracts:** Keep contract interface names unchanged. Prefer `@Component` + `BeanPool` resolution for runtime components and `ApplicationLifecycle` participants; reserve `@ServiceProvider` / `META-INF/services/<contract>` for true `ServiceLoader` SPIs (annotation processors, contributors, or explicit standalone fallbacks).
 - **Formatting (`.editorconfig`):** UTF-8, LF line endings, 2-space indent for `*.java`, max line length 160.
 - **Error handling:** Return `Result<T, E>` (`Ok`/`Err`/`Unit`) for expected caller-handled failures (e.g., config parsing, full event queue). Throw exceptions for programming errors and unrecoverable startup failures.
-- **ArchUnit:** Add an `ArchitectureTest` in `src/test/java/...` following `core/iridium-framework/iridium-core/src/test/java/cc/asylum/iridium/core/ArchitectureTest.java` (forbidding `org.junit..` / `org.mockito..` in production code plus any module-specific boundaries).
+- **ArchUnit:** Add an `ArchitectureTest` in `src/test/java/...` following `core/iridium-framework/iridium-core/src/test/java/io/iridium4j/core/ArchitectureTest.java` (forbidding `org.junit..` / `org.mockito..` in production code plus any module-specific boundaries).
 
 ## Verification
 

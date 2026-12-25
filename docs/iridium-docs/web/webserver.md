@@ -4,7 +4,7 @@
 
 ## SPI
 
-`cc.asylum.iridium.web.webserver.WebServer` declares the server contract:
+`io.iridium4j.web.webserver.WebServer` declares the server contract:
 
 ```java
 void start(int port, String host);
@@ -39,7 +39,7 @@ static final WebServer SERVER = ServiceLoader.load(WebServer.class).findFirst()
     .orElseThrow(() -> new IllegalStateException("No WebServer implementation on classpath"));
 ```
 
-If no provider is on the classpath, `load()` throws `IllegalStateException("No WebServer implementation on classpath")`. Discovery is driven by `META-INF/services/cc.asylum.iridium.web.webserver.WebServer`; the Undertow component registers `cc.asylum.iridium.web.undertow.UndertowWebServer`.
+If no provider is on the classpath, `load()` throws `IllegalStateException("No WebServer implementation on classpath")`. Discovery is driven by `META-INF/services/io.iridium4j.web.webserver.WebServer`; the Undertow component registers `io.iridium4j.web.undertow.UndertowWebServer`.
 
 ## Lifecycle integration and reload
 
@@ -54,7 +54,7 @@ Hot reloading looks up the active `Iridium` instance in `BeanPool` (or creates o
 
 ## Startup
 
-`new cc.asylum.iridium.Iridium(args).run()` is the application entry point:
+`new io.iridium4j.Iridium(args).run()` is the application entry point:
 
 ```java
 new Iridium(args).run();
@@ -62,14 +62,14 @@ new Iridium(args).run();
 
 It prepares configuration through discovered `ConfigInitializer` providers, prints the startup banner, calls `BeanPool.initialize()`, registers the `Iridium` instance in `BeanPool`, starts discovered `ApplicationLifecycle` participants in ascending priority order, installs a shutdown hook to stop them in reverse order, and blocks while any participant requests `keepAlive()`.
 
-The Gradle plugin supplies the `cc.asylum.iridium.Main` launcher, which delegates directly to `new Iridium(args).run()`.
+The Gradle plugin supplies the `io.iridium4j.Main` launcher, which delegates directly to `new Iridium(args).run()`.
 
 ## Plugging in an implementation
 
 Provide a class implementing `WebServer` and list it in:
 
 ```text
-META-INF/services/cc.asylum.iridium.web.webserver.WebServer
+META-INF/services/io.iridium4j.web.webserver.WebServer
 ```
 
 ```yaml

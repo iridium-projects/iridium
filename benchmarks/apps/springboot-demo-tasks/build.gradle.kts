@@ -4,7 +4,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
 }
 
-group = "cc.asylum.bench.tasks"
+group = "io.iridium4j.bench.tasks"
 version = "1.0.0"
 
 java {

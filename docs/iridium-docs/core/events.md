@@ -18,7 +18,7 @@ public final class Audit {
 }
 ```
 
-`@Event` (`cc.asylum.iridium.event.Event`) is a type annotation with no members and `CLASS` retention. `@Subscribe` (`cc.asylum.iridium.event.Subscribe`) is a method annotation with no members and `CLASS` retention.
+`@Event` (`io.iridium4j.event.Event`) is a type annotation with no members and `CLASS` retention. `@Subscribe` (`io.iridium4j.event.Subscribe`) is a method annotation with no members and `CLASS` retention.
 
 The handler annotation is `@Subscribe`, not `@EventHandler`. `EventHandler<E>` is the functional interface (`void run(E event)`) that a generated definition stores; it is not an annotation.
 
@@ -48,7 +48,7 @@ pool.get(EventBus.class).register(new OrderPlacedDefinition(pool));
 
 `EventDefinition.dispatch(event)` calls `handler.run(event)` for each handler in array order and does not catch exceptions.
 
-`EventBus` (`cc.asylum.iridium.event.EventBus`) is a `@Component`, but `EventBusContributor` creates it only when the round contains any `@Subscribe` method and the name `eventBus` is not already claimed. That contributor runs before ordinary components, so the bus exists when subscriber beans are constructed. If no `@Subscribe` method is present, there is no `EventBus` bean.
+`EventBus` (`io.iridium4j.event.EventBus`) is a `@Component`, but `EventBusContributor` creates it only when the round contains any `@Subscribe` method and the name `eventBus` is not already claimed. That contributor runs before ordinary components, so the bus exists when subscriber beans are constructed. If no `@Subscribe` method is present, there is no `EventBus` bean.
 
 ## Publishing
 

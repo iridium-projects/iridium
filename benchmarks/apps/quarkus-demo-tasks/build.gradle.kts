@@ -3,7 +3,7 @@ plugins {
     id("io.quarkus") version "4.0.2"
 }
 
-group = "cc.asylum.bench.tasks"
+group = "io.iridium4j.bench.tasks"
 version = "1.0.0"
 
 repositories {

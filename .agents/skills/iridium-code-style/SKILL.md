@@ -60,7 +60,7 @@ graphs rather than bags of `static` functions.
   `Serializers.json()`).
 - Compile-time codegen helpers invoked directly during `javac` annotation
   processing where no runtime `BeanPool` exists.
-- Genuine, stateless, low-level utility classes in `cc.asylum.iridium.core.util`
+- Genuine, stateless, low-level utility classes in `io.iridium4j.core.util`
   or a module-local `util` package (see Section 2).
 
 ## 2. Utility Code Placement
@@ -71,7 +71,7 @@ enumeration, class-resource checks, string/path normalization) as private
 methods inside domain or orchestration classes.
 
 - **When `iridium-core` is on the classpath:** Outsource reusable, stateless
-  JDK-level helpers to `cc.asylum.iridium.core.util` (annotated `@Internal`),
+  JDK-level helpers to `io.iridium4j.core.util` (annotated `@Internal`),
   reusing or extending classes such as `ClassLoaderUtils`, `ResourceUtils`,
   `StringUtils`, and `PathUtils`.
 - **Otherwise (no `iridium-core` on classpath, or strictly module-local helper):**

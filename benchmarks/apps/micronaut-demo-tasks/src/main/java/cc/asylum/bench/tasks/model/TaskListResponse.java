@@ -1,9 +1,0 @@
-package cc.asylum.bench.tasks.model;
-
-import io.micronaut.serde.annotation.Serdeable;
-
-import java.util.List;
-
-@Serdeable
-public record TaskListResponse(List<Task> tasks, int total) {
-}

@@ -6,13 +6,13 @@
 
 ```kotlin
 dependencies {
-    implementation("cc.asylum:iridium-data-jimmer:27.0.0")
+    implementation("io.iridium4j:iridium-data-jimmer:27.0.0")
 }
 ```
 
-- Coordinates: `cc.asylum:iridium-data-jimmer`, version `27.0.0` unless `releaseVersion` overrides it.
-- Package root: `cc.asylum.iridium.data`.
-- Build plugin: `iridium.extension`.
+- Coordinates: `io.iridium4j:iridium-data-jimmer`, version `27.0.0` unless `releaseVersion` overrides it.
+- Package root: `io.iridium4j.data`.
+- Build plugin: `io.iridium4j.extension`.
 - Descriptor `META-INF/iridium/extension.properties`: `runtime=true`, `mirrorProcessor=true`, `processors=org.babyfish.jimmer:jimmer-apt`.
 - Libraries: Jimmer SQL `0.12.3`, HikariCP, Jackson.
 
@@ -61,7 +61,7 @@ iridium:
       maximumPoolSize: 20
 ```
 
-`DataSettings.of(url)` builds settings with all defaults. `DataClients.dataSource(settings)` creates the Hikari pool; `DataClients.sqlClient(dataSource, settings)` configures the Jimmer client. With `showSql`, the client logs through `Executor.log()` with the `cc.asylum` context prefix; with `prettySql`, it uses `SqlFormatter.PRETTY`. Naming maps `LOWER` to `DefaultDatabaseNamingStrategy.LOWER_CASE` and `UPPER` to `UPPER_CASE`.
+`DataSettings.of(url)` builds settings with all defaults. `DataClients.dataSource(settings)` creates the Hikari pool; `DataClients.sqlClient(dataSource, settings)` configures the Jimmer client. With `showSql`, the client logs through `Executor.log()` with the `io.iridium4j` context prefix; with `prettySql`, it uses `SqlFormatter.PRETTY`. Naming maps `LOWER` to `DefaultDatabaseNamingStrategy.LOWER_CASE` and `UPPER` to `UPPER_CASE`.
 
 ## Beans
 
@@ -110,7 +110,7 @@ Inject `JSqlClient` or `DataSettings` as constructor parameters. `DataBeans` clo
 
 ## Spec DSL
 
-The annotations live in `cc.asylum.iridium.data.spec` and target method parameters. All have `SOURCE` retention, so they disappear after compilation; the generated code is what remains.
+The annotations live in `io.iridium4j.data.spec` and target method parameters. All have `SOURCE` retention, so they disappear after compilation; the generated code is what remains.
 
 | Annotation | Purpose |
 |---|---|
@@ -127,7 +127,7 @@ The annotated parameter must be a `JSpecification<Entity, EntityTable>`. A param
 
 ### Operators
 
-Operator classes are in `cc.asylum.iridium.data.spec.op` and implement the marker interface `cc.asylum.iridium.data.spec.Op`.
+Operator classes are in `io.iridium4j.data.spec.op` and implement the marker interface `io.iridium4j.data.spec.Op`.
 
 | Operator | Emitted predicate |
 |---|---|
@@ -173,7 +173,7 @@ Single-value parsers cover `String`, enums, primitives and boxed numbers, `Boole
 
 ### Processing pipeline
 
-The processor is split into a parse phase and an emit phase under `cc.asylum.iridium.data.spec.processor`:
+The processor is split into a parse phase and an emit phase under `io.iridium4j.data.spec.processor`:
 
 - `parse.SpecParser` turns `@Spec`, `@And`, `@Or`, and `@Not` into a sealed node tree of `node.SpecLeaf`, `node.SpecAnd`, `node.SpecOr`, and `node.SpecNot`.
 - `parse.SpecPaths` resolves property paths and `@Join` aliases; `parse.SpecOps` normalizes and validates operators; `parse.SpecTypes` checks property types and selects parsers; `parse.SpecMirrors` reads annotation mirrors.
@@ -211,8 +211,8 @@ A repository bound to the entity:
 ```java
 package com.example.shop;
 
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.data.repository.SpecRepository;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.data.repository.SpecRepository;
 import org.babyfish.jimmer.sql.JSqlClient;
 
 @Component
@@ -228,14 +228,14 @@ A controller that lets the web processor build the specification:
 ```java
 package com.example.shop;
 
-import cc.asylum.iridium.data.repository.Page;
-import cc.asylum.iridium.data.spec.And;
-import cc.asylum.iridium.data.spec.Spec;
-import cc.asylum.iridium.data.spec.op.GreaterThanOrEqual;
-import cc.asylum.iridium.data.spec.op.Like;
-import cc.asylum.iridium.web.controller.RestController;
-import cc.asylum.iridium.web.controller.mapping.GET;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.data.repository.Page;
+import io.iridium4j.data.spec.And;
+import io.iridium4j.data.spec.Spec;
+import io.iridium4j.data.spec.op.GreaterThanOrEqual;
+import io.iridium4j.data.spec.op.Like;
+import io.iridium4j.web.controller.RestController;
+import io.iridium4j.web.controller.mapping.GET;
+import io.iridium4j.web.response.Response;
 import org.babyfish.jimmer.sql.ast.query.specification.JSpecification;
 
 @RestController
@@ -257,7 +257,7 @@ public final class BookController {
 }
 ```
 
-`SpecBinderFactory` is a `@Service` implementing `cc.asylum.iridium.web.processor.binding.ParameterBinderFactory`, registered at `META-INF/services/cc.asylum.iridium.web.processor.binding.ParameterBinderFactory`. For each matching controller parameter it emits a nested class implementing `JSpecification<Book, BookTable>` with `entityType()` and `applyTo(...)`, then constructs it in the generated handler. If the annotations produce no predicate, compilation fails with `spec produced no predicate`.
+`SpecBinderFactory` is a `@Service` implementing `io.iridium4j.web.processor.binding.ParameterBinderFactory`, registered at `META-INF/services/io.iridium4j.web.processor.binding.ParameterBinderFactory`. For each matching controller parameter it emits a nested class implementing `JSpecification<Book, BookTable>` with `entityType()` and `applyTo(...)`, then constructs it in the generated handler. If the annotations produce no predicate, compilation fails with `spec produced no predicate`.
 
 ## Diagnostics
 

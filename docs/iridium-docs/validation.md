@@ -4,7 +4,7 @@ Validation in Iridium is compile-time: constraint annotations on fields cause a 
 
 ## Entry point
 
-`cc.asylum.iridium.validation.Validation` is the runtime entry point:
+`io.iridium4j.validation.Validation` is the runtime entry point:
 
 ```java
 static <T> Result<T, List<ConstraintViolation>> validate(T value);

@@ -6,19 +6,19 @@ The `iridium-gradle` repository publishes the Gradle plugin that wires an Iridiu
 
 ```kotlin
 plugins {
-    id("cc.asylum.iridium") version "27.0.0"
+    id("io.iridium4j") version "27.0.0"
 }
 ```
 
-- Plugin id: `cc.asylum.iridium`, implementation class `cc.asylum.iridium.gradle.IridiumPlugin`.
-- Group `cc.asylum`, version `27.0.0` unless `releaseVersion` is set.
-- Package: `cc.asylum.iridium.gradle`.
+- Plugin id: `io.iridium4j`, implementation class `io.iridium4j.gradle.IridiumPlugin`.
+- Group `io.iridium4j`, version `27.0.0` unless `releaseVersion` is set.
+- Package: `io.iridium4j.gradle`.
 
 The plugin applies `java`, `application`, and `com.gradleup.shadow`. It sets a Java 25 toolchain, adds `-parameters` to every `JavaCompile`, and configures the repositories Maven Central and `https://maven.iridium4j.io/releases`.
 
 ## Entry point and server settings
 
-If the application plugin has no `mainClass`, the plugin sets it to `cc.asylum.iridium.Main`, so no bootstrap class is required. Override `mainClass` to use a different entry point.
+If the application plugin has no `mainClass`, the plugin sets it to `io.iridium4j.Main`, so no bootstrap class is required. Override `mainClass` to use a different entry point.
 
 The bundled `Main` reads:
 
@@ -37,11 +37,11 @@ The app plugin always adds the framework at `iridium.version` (a project propert
 
 | Configuration | Dependency |
 |---|---|
-| `implementation` and `annotationProcessor` | platform `cc.asylum:iridium-bom:<version>` |
-| `implementation` | `cc.asylum:iridium` |
+| `implementation` and `annotationProcessor` | platform `io.iridium4j:iridium-bom:<version>` |
+| `implementation` | `io.iridium4j:iridium` |
 | `annotationProcessor` | `iridium-codegen`, `iridium-core`, `iridium-web`, `iridium-config`, `iridium-serialization`, `iridium-ws` |
 
-The `cc.asylum:iridium` aggregator exposes `iridium-web`, `iridium-serialization`, `iridium-log`, `iridium-codegen`, and `iridium-config`. It does not include `iridium-event`; add `cc.asylum:iridium-event` to `implementation` if the application publishes or subscribes to events.
+The `io.iridium4j:iridium` aggregator exposes `iridium-web`, `iridium-serialization`, `iridium-log`, `iridium-codegen`, and `iridium-config`. It does not include `iridium-event`; add `io.iridium4j:iridium-event` to `implementation` if the application publishes or subscribes to events.
 
 After evaluation, the plugin resolves the component/extension set and adds the chosen coordinates:
 
@@ -57,9 +57,9 @@ When nothing else is declared, these components fill the framework slots:
 
 | Slot | Default component | Processor mirroring |
 |---|---|---|
-| `web-server` | `cc.asylum:iridium-web-undertow` | no |
-| `json` | `cc.asylum:iridium-json-avaje` | yes; adds `io.avaje:avaje-jsonb-generator` |
-| `xml` | `cc.asylum:iridium-xml-jackson` | yes |
+| `web-server` | `io.iridium4j:iridium-web-undertow` | no |
+| `json` | `io.iridium4j:iridium-json-avaje` | yes; adds `io.avaje:avaje-jsonb-generator` |
+| `xml` | `io.iridium4j:iridium-xml-jackson` | yes |
 
 A declared component that provides the same slot replaces the default. Two declared providers of one slot fail the build:
 
@@ -71,11 +71,11 @@ Extensions do not occupy slots. They are always added alongside components.
 
 ## Components
 
-A component fills one framework slot. Apply `iridium.component` in a normal Java project:
+A component fills one framework slot. Apply `io.iridium4j.component` in a normal Java project:
 
 ```kotlin
 plugins {
-    id("iridium.component")
+    id("io.iridium4j.component")
 }
 
 iridiumComponent {
@@ -87,11 +87,11 @@ Known slots are `web-server`, `json`, and `xml`. The plugin writes `META-INF/iri
 
 ## Extensions
 
-An extension is an optional module that adds behavior without replacing a slot. Apply `iridium.extension`:
+An extension is an optional module that adds behavior without replacing a slot. Apply `io.iridium4j.extension`:
 
 ```kotlin
 plugins {
-    id("iridium.extension")
+    id("io.iridium4j.extension")
 }
 
 iridiumExtension {
@@ -103,7 +103,7 @@ The descriptor is `META-INF/iridium/extension.properties`. The app plugin mirror
 
 ```kotlin
 dependencies {
-    implementation("cc.asylum:iridium-openapi")
+    implementation("io.iridium4j:iridium-openapi")
 }
 ```
 
@@ -120,7 +120,7 @@ Both author plugins expose an extension object with the same fields:
 | `mirrorProcessor` | Mirror the module itself onto `annotationProcessor`; defaults to `true` for extensions, `false` for components. |
 | `runtime` | Add the module at runtime; defaults to `true`. |
 
-The author plugin applies `java-library` and `maven-publish`, sets group `cc.asylum`, version from `releaseVersion` or `27.0.0`, uses Java 25, UTF-8, `-parameters`, and a sources JAR. It adds Lombok `1.18.48` to compile and test processor paths.
+The author plugin applies `java-library` and `maven-publish`, sets group `io.iridium4j`, version from `releaseVersion` or `27.0.0`, uses Java 25, UTF-8, `-parameters`, and a sources JAR. It adds Lombok `1.18.48` to compile and test processor paths.
 
 For framework dependencies, an author module gets:
 
@@ -153,9 +153,9 @@ The author plugin creates a `maven` publication from the Java component and conf
 - Snapshots (version ending in `-SNAPSHOT`): `https://nexus.int.yyuh.de/repository/maven-snapshots`
 - Credentials: Gradle `PasswordCredentials`.
 
-The component and extension templates replace that repository with a `nexusDeploy` target and read `nexusUsername` and `nexusPassword` from Gradle properties. Artifact coordinates are `cc.asylum:<project-name>:<version>`.
+The component and extension templates replace that repository with a `nexusDeploy` target and read `nexusUsername` and `nexusPassword` from Gradle properties. Artifact coordinates are `io.iridium4j:<project-name>:<version>`.
 
-The Gradle plugin itself is published separately from the framework. An application using `id("cc.asylum.iridium") version "27.0.0"` consumes the published plugin, not this checkout, unless plugin management includes the build.
+The Gradle plugin itself is published separately from the framework. An application using `id("io.iridium4j") version "27.0.0"` consumes the published plugin, not this checkout, unless plugin management includes the build.
 
 ## See also
 

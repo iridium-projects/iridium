@@ -6,13 +6,13 @@ The `iridium-ws` module provides a transport-independent WebSocket runtime: anno
 
 | Annotation | Target | Package | Purpose |
 |---|---|---|---|
-| `@WSController` | type | `cc.asylum.iridium` | Marks the controller and sets its endpoint path (`value`). |
-| `@OnOpen` | method | `cc.asylum.iridium.annotation` | Invoked when a connection opens. |
-| `@OnMessage` | method or parameter | `cc.asylum.iridium.annotation` | Handles an inbound message; `value` names the message type. |
-| `@OnClose` | method | `cc.asylum.iridium.annotation` | Invoked when a connection closes. |
-| `@OnError` | method | `cc.asylum.iridium.annotation` | Invoked when a connection reports an error. |
-| `@SendTo` | method | `cc.asylum.iridium.annotation` | Routes the returned value to a named endpoint instead of the current session. |
-| `@Message` | type | `cc.asylum.iridium` | Optional wire name for a message type. |
+| `@WSController` | type | `io.iridium4j` | Marks the controller and sets its endpoint path (`value`). |
+| `@OnOpen` | method | `io.iridium4j.annotation` | Invoked when a connection opens. |
+| `@OnMessage` | method or parameter | `io.iridium4j.annotation` | Handles an inbound message; `value` names the message type. |
+| `@OnClose` | method | `io.iridium4j.annotation` | Invoked when a connection closes. |
+| `@OnError` | method | `io.iridium4j.annotation` | Invoked when a connection reports an error. |
+| `@SendTo` | method | `io.iridium4j.annotation` | Routes the returned value to a named endpoint instead of the current session. |
+| `@Message` | type | `io.iridium4j` | Optional wire name for a message type. |
 
 `@WSController` is itself `@Register`, so the controller class (or a concrete implementation of an annotated interface) becomes a bean.
 
@@ -21,13 +21,13 @@ The `iridium-ws` module provides a transport-independent WebSocket runtime: anno
 ```java
 package app;
 
-import cc.asylum.iridium.WSController;
-import cc.asylum.iridium.annotation.OnClose;
-import cc.asylum.iridium.annotation.OnError;
-import cc.asylum.iridium.annotation.OnMessage;
-import cc.asylum.iridium.annotation.OnOpen;
-import cc.asylum.iridium.annotation.SendTo;
-import cc.asylum.iridium.session.WebSocketSession;
+import io.iridium4j.WSController;
+import io.iridium4j.annotation.OnClose;
+import io.iridium4j.annotation.OnError;
+import io.iridium4j.annotation.OnMessage;
+import io.iridium4j.annotation.OnOpen;
+import io.iridium4j.annotation.SendTo;
+import io.iridium4j.session.WebSocketSession;
 
 @WSController("/chat")
 public final class ChatController {
@@ -166,7 +166,7 @@ public interface WebSocketServer {
 }
 ```
 
-The module defines the server SPI but ships no implementation; provide one and list it in `META-INF/services/cc.asylum.iridium.ws.server.WebSocketServer`. `start(port, host)` loads the annotated router for you.
+The module defines the server SPI but ships no implementation; provide one and list it in `META-INF/services/io.iridium4j.ws.server.WebSocketServer`. `start(port, host)` loads the annotated router for you.
 
 ## Error handling
 

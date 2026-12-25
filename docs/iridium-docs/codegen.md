@@ -4,9 +4,9 @@
 
 ## Dependency and module
 
-- Coordinates: `cc.asylum:iridium-codegen`, version `27.0.0` unless overridden.
-- Package root: `cc.asylum.iridium.codegen`.
-- It depends on `cc.asylum:forgery-jodist` (which re-exports `forgery-api`), so the Forgery source model is available to processor authors.
+- Coordinates: `io.iridium4j:iridium-codegen`, version `27.0.0` unless overridden.
+- Package root: `io.iridium4j.codegen`.
+- It depends on `io.iridium4j:forgery-jodist` (which re-exports `forgery-api`), so the Forgery source model is available to processor authors.
 - Author plugins add it as `compileOnly` and `annotationProcessor`; the application plugin adds it on `annotationProcessor` only. Application code should not depend on it.
 
 ## Processor base
@@ -143,9 +143,9 @@ Binders are also loaded through `ServiceLoader`. The first binder that returns a
 
 ## Service files and incremental metadata
 
-`ServiceProcessor` supports only `cc.asylum.iridium.codegen.Service` and writes during `finish`.
+`ServiceProcessor` supports only `io.iridium4j.codegen.Service` and writes during `finish`.
 
-- It skips classes whose qualified name starts with `cc.asylum.iridium.codegen.`; a contributor must live elsewhere or it is not written.
+- It skips classes whose qualified name starts with `io.iridium4j.codegen.`; a contributor must live elsewhere or it is not written.
 - If `value()` is non-empty, those declared contracts are the only ones written.
 - Otherwise it collects the type's interfaces, then walks superclasses, stopping at `java.lang.Object` and not collecting interfaces from `Processor`.
 - A type that is itself an annotation processor is also listed under `javax.annotation.processing.Processor`.
@@ -153,11 +153,11 @@ Binders are also loaded through `ServiceLoader`. The first binder that returns a
   - `META-INF/services/<contract>`, one implementation name per line.
   - `META-INF/gradle/incremental.annotation.processors`, `<name>,ISOLATING` or `<name>,AGGREGATING` for each processor.
 
-The module's own `META-INF/services/javax.annotation.processing.Processor` lists `cc.asylum.iridium.codegen.ServiceProcessor`, and its incremental metadata marks it `AGGREGATING`.
+The module's own `META-INF/services/javax.annotation.processing.Processor` lists `io.iridium4j.codegen.ServiceProcessor`, and its incremental metadata marks it `AGGREGATING`.
 
 ## Generated package and registrar layout
 
-`Elements.generatedPackage` picks a package from the originating roots: their common package plus `.gen`, or `cc.asylum.iridium.gen` when they share none. `BeanProcessor` writes `BeanRegistrarGenerated` there, implementing `cc.asylum.iridium.core.bean.BeanRegistrar` with a `BeanPool pool` parameter, and registers it under `META-INF/services/cc.asylum.iridium.core.bean.BeanRegistrar`. When the registrar has no statements, nothing is written.
+`Elements.generatedPackage` picks a package from the originating roots: their common package plus `.gen`, or `io.iridium4j.gen` when they share none. `BeanProcessor` writes `BeanRegistrarGenerated` there, implementing `io.iridium4j.core.bean.BeanRegistrar` with a `BeanPool pool` parameter, and registers it under `META-INF/services/io.iridium4j.core.bean.BeanRegistrar`. When the registrar has no statements, nothing is written.
 
 ## Relationship to Forgery
 

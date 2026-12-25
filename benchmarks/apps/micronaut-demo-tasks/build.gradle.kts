@@ -3,7 +3,7 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
-group = "cc.asylum.bench.tasks"
+group = "io.iridium4j.bench.tasks"
 version = "1.0.0"
 
 repositories {
@@ -27,7 +27,7 @@ dependencies {
 }
 
 application {
-    mainClass = "cc.asylum.bench.tasks.MicronautTasksApplication"
+    mainClass = "io.iridium4j.bench.tasks.MicronautTasksApplication"
 }
 
 micronaut {
@@ -36,7 +36,7 @@ micronaut {
     testRuntime("junit5")
     processing {
         incremental(true)
-        annotations("cc.asylum.bench.tasks.*")
+        annotations("io.iridium4j.bench.tasks.*")
     }
 }
 

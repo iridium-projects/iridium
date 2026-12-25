@@ -4,5 +4,5 @@ iridium-gradle = "27.0.0"
 [libraries]
 
 [plugins]
-iridium-extension = { id = "iridium.extension", version.ref = "iridium-gradle" }
+iridium-extension = { id = "io.iridium4j.extension", version.ref = "iridium-gradle" }
 iridium-test = { id = "iridium.test" }
