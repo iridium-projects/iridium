@@ -46,3 +46,6 @@
 [submodule "docs/iridium-page"]
 	path = docs/iridium-page
 	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-page.git
+[submodule "components/iridium-websocket-netty"]
+	path = components/iridium-websocket-netty
+	url = ssh://git@git.int.yyuh.de/iridium4j.io/iridium-websocket-netty.git
