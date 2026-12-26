@@ -26,7 +26,7 @@ own processor:
 | event | `*Definition` classes and registration on `EventBus` |
 | ws | `WebSocketRegistrar` entries for `@WSController` endpoints |
 
-`@Register` is meta-annotated onto stereotypes such as `@Component`,
+`@Register` is meta-annotated onto stereotypes such as `@Component`, `@Middleware`,
 `@RestController`, `@WSController`, and `@HttpClient`. A processor collects the
 root types, constructs each with `new Type(pool.get(ArgType.class))`, and writes
 a `public final` registrar annotated `@Generated`. The registrar implements
@@ -112,7 +112,7 @@ socket -> WebServer -> Router.dispatch(Request)
 
 A route whose path has no `{` is exact and is tried first. Variable routes match
 segment count and capture `{name}` segments. No match returns `404` with no
-body. Middleware runs in ascending `priority()` and may short-circuit by not
+body. Middleware runs in ascending `@Middleware(priority = ...)` order and may short-circuit by not
 calling `next.proceed()`. A handler exception propagates out of the router; the
 server maps it to `500`. `ResponseWriter` selects bytes for `byte[]`, UTF-8 text
 for `CharSequence`, and JSON or XML through the discovered `Serializers`

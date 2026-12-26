@@ -92,7 +92,8 @@ router.register("GET", "/users/{id}", request -> Response.ok(request.pathVariabl
 
 ```java
 public void register(String method, String path, Handler handler);
-public void use(Middleware middleware);
+public void use(MiddlewareHandler middlewareHandler, int priority);
+public void use(MiddlewareHandler middlewareHandler, boolean blocking, int priority);
 public Response<?> dispatch(Request request) throws Exception;
 public boolean readsBody(String method, String path);
 public static Router load();
@@ -118,10 +119,10 @@ When a handler reports `readsBody() == true` and the request has no materialized
 
 ## Generated registration
 
-`WebProcessor` supports `@RestController` and `@Component`. `WebModel` scans root types for:
+`WebProcessor` supports `@RestController`, `@Component`, and `@Middleware`. `WebModel` scans root types for:
 
 - classes annotated `@RestController`;
-- `@Component` classes assignable to `Middleware`.
+- `@Middleware` classes assignable to `MiddlewareHandler`.
 
 It emits one `WebRegistrarGenerated` implementing `WebRegistrar`:
 
@@ -136,7 +137,7 @@ The generated handler is named `<Controller><Method>Handler` and returns the con
 public final class WebRegistrarGenerated implements WebRegistrar {
   @Override
   public void register(final Router router) {
-    router.use(new AuthMiddleware(pool.get(...)));
+    router.use(new AuthMiddleware(pool.get(...)), false, 0);
     router.register("GET", "/api/users/{id}", new UsersOneHandler());
   }
 }

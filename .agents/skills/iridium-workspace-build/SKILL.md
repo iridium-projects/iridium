@@ -88,7 +88,7 @@ from `core/iridium-gradle/iridium-conventions`:
 
 | Plugin | Effect |
 | --- | --- |
-| `iridium.settings` | Applies Foojay toolchain resolver, defines `iridiumLibs` version catalog (`io.iridium4j:iridium-catalog`), enables `mavenLocal()` unless `-Piridium.local=false` or `CI=true`. |
+| `iridium.settings` | Applies Foojay toolchain resolver, defines `iridiumLibs` version catalog (`io.iridium4j:iridium-catalog`), enables `mavenLocal()` unless `-Piridium.local=false` or `CI=true`, and automatically adds Lombok (`compileOnly`, `annotationProcessor`, `testCompileOnly`, `testAnnotationProcessor`) to every Java project (including apps). |
 | `iridium.java` | Applies `java-library`, Java 25 toolchain, UTF-8, `-parameters`, Lombok on main & test compile/annotationProcessor paths. |
 | `iridium.test` | Configures JUnit Jupiter (`6.1.3`), Mockito (`5.24.0`), JaCoCo (`0.8.15`) XML reports, and root `covered` task writing `img/coverage.json`. |
 | `iridium.publish` | Sets group `io.iridium4j`, `-PreleaseVersion` override (default `27.0.0`), `sourcesJar`, `artifacts.int.yyuh.de` Maven repo, and `pushLocal` alias for `publishToMavenLocal`. |

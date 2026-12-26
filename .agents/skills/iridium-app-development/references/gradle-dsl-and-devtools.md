@@ -67,8 +67,9 @@ When `inputSpec` is present, `compileJava` depends on `iridiumGenerateOpenApi` a
 ## Always-Added Framework Dependencies
 
 `IridiumPlugin.addFrameworkCore` adds:
-- `implementation`, `annotationProcessor`, `testImplementation`: `platform(io.iridium4j:iridium-platform)`
+- `implementation`, `annotationProcessor`, `testImplementation`, `testAnnotationProcessor`: `platform(io.iridium4j:iridium-platform)`
 - `implementation`: `io.iridium4j:iridium`
+- `compileOnly`, `annotationProcessor`, `testCompileOnly`, `testAnnotationProcessor`: `org.projectlombok:lombok` (no-op if already added by `iridium.settings` or the project)
 - `compileOnly`: `io.iridium4j:iridium-codegen`
 - `annotationProcessor`: `iridium-codegen`, `iridium-core`, `iridium-event`,
   `iridium-web`, `iridium-config`, `iridium-validation`, `iridium-serialization`,
