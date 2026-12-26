@@ -10,7 +10,7 @@ Project `iridium-framework` (`iridium`).
 
 | Module | Coordinate | Package(s) | Purpose | Key types | Depends on |
 |---|---|---|---|---|---|
-| iridium-core | `io.iridium4j:iridium-core` | `io.iridium4j.core` | Bottom module: beans, lifecycle SPI, result, internal fence | `BeanPool`, `BeanRegistrar`, `ApplicationLifecycle`, `ConfigLookup`, `@Component`, `@Bean`, `Result`, `Ok`, `Err`, `Unit`, `@Internal` | SLF4J API; codegen compile-only |
+| iridium-core | `io.iridium4j:iridium-core` | `io.iridium4j.core` | Bottom module: beans, lifecycle SPI, result, internal fence | `BeanPool`, `BeanRegistrar`, `ApplicationLifecycle`, `ConfigLookup`, `@Component`, `@Middleware`, `@Bean`, `Result`, `Ok`, `Err`, `Unit`, `@Internal` | SLF4J API; codegen compile-only |
 | iridium-codegen | `io.iridium4j:iridium-codegen` | `io.iridium4j.codegen` | Annotation-processor support and registrar writing | `Register`, `Service`, `Processor`, `Processing`, `BeanContributor`, `BeanRegistration`, `ArgumentBinder`, `ServiceProcessor`, `Generated` | Forgery Jodist |
 | iridium-web | `io.iridium4j:iridium-web` | `io.iridium4j.web` | Controllers, router, responses, middleware, web server SPI & lifecycle, HTTP clients | `@RestController`, `@GET` … `@PUSH`, `@PathVariable`, `@RequestParam`, `@RequestBody`, `Response`, `Router`, `WebServer`, `WebServerLifecycle`, `@HttpClient` | core, validation, serialization; codegen compile-only |
 | iridium-config | `io.iridium4j:iridium-config` | `io.iridium4j.config` | Layered configuration and binding | `Config`, `@Value`, `@ConfigurationProperties`, `@Default`, `IridiumConfigInitializer`, `Sources`, `ConfigContributor`, `ValueBinder` | core, validation; SnakeYAML; codegen compile-only |

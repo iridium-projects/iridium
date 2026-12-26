@@ -44,7 +44,7 @@ in the same change set or before cutting a release.
 | Changed Area | Template Skill(s) to Update | Root Workspace Skill(s) to Update |
 | --- | --- | --- |
 | `iridium-core` (`@Component`, `@Bean`, `BeanPool`, `Result`, `@Internal`) | All 3 templates | `iridium-app-development`, `iridium-module-authoring`, `iridium-codegen-processor` |
-| `iridium-web` (routing, `@Blocking`, `Response`, `Middleware`, `Router`, `Request`, `@HttpClient`) | `project` (`SKILL.md` + `annotations-and-apis.md`), `extension` (if `WebRegistrar` / `Middleware` changed) | `iridium-app-development` |
+| `iridium-web` (routing, `@Blocking`, `Response`, `MiddlewareHandler`, `Router`, `Request`, `@HttpClient`) | `project` (`SKILL.md` + `annotations-and-apis.md`), `extension` (if `WebRegistrar` / `MiddlewareHandler` changed) | `iridium-app-development` |
 | `iridium-web` (`WebServer` SPI) | `component` (`SKILL.md` + `slot-contracts.md`) | `iridium-module-authoring` |
 | `iridium-config` (`Config`, `@Value`, `@ConfigurationProperties`, `@Default`, server keys) | `project` (`SKILL.md` + `annotations-and-apis.md`) | `iridium-app-development` |
 | `iridium-validation` (`Validation`, `@Valid`, constraints, `@EscapeHtml`) | `project` (`SKILL.md` + `annotations-and-apis.md`) | `iridium-app-development` |

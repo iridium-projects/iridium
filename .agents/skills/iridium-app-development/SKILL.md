@@ -57,7 +57,7 @@ Common tasks:
 - Use `@Component` and `@Bean`. Hook startup/shutdown lifecycle via
   `@Subscribe` on `StartupEvent` / `ShutdownEvent` (`io.iridium4j.event.*`).
 - Every `@Register` type (including `@RestController`, `@WSController`,
-  `@Component`) must have **exactly one constructor**.
+  `@Component`, `@Middleware`) must have **exactly one constructor**.
 - Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,
   `List<T>` -> `all`, `Optional<T>` -> `find`) unless bound by an
   `ArgumentBinder` (such as `@Value`). There are no qualifiers, scopes, or
@@ -103,8 +103,9 @@ are registered as beans automatically without repeating route annotations.
 - **Events:** Mark types with `@Event` and handlers with `@Subscribe`.
   `EventBus.publish(...)` returns a `Result` (a full lane is an error value,
   not an exception).
-- **Middleware:** Runs in ascending `priority()`; may short-circuit by not
-  calling `next.proceed()`.
+- **Middleware:** Annotate a `MiddlewareHandler` implementation with
+  `@Middleware(priority = ...)` (default `0`). Runs in ascending priority order;
+  may short-circuit by not calling `next.proceed()`.
 
 ## Fast In-Process Integration Testing
 

@@ -39,6 +39,7 @@ The app plugin always adds the framework at `iridium.version` (a project propert
 |---|---|
 | `implementation` and `annotationProcessor` | platform `io.iridium4j:iridium-bom:<version>` |
 | `implementation` | `io.iridium4j:iridium` |
+| `compileOnly`, `annotationProcessor`, `testCompileOnly`, `testAnnotationProcessor` | `org.projectlombok:lombok` (compile-time only; never packaged into the runtime JAR) |
 | `annotationProcessor` | `iridium-codegen`, `iridium-core`, `iridium-web`, `iridium-config`, `iridium-serialization`, `iridium-ws` |
 
 The `io.iridium4j:iridium` aggregator exposes `iridium-web`, `iridium-serialization`, `iridium-log`, `iridium-codegen`, and `iridium-config`. It does not include `iridium-event`; add `io.iridium4j:iridium-event` to `implementation` if the application publishes or subscribes to events.
